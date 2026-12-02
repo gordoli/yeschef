@@ -25,7 +25,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-7 gap-y-4 sm:mb-8">
           <h2 className="results-title" id="results-title">Available spots</h2>
           <p className="flex items-center gap-1.5 text-sm text-muted-foreground sm:pb-1">
-            <MapPin size={15} aria-hidden="true" /> Brooklyn, NY
+            <MapPin aria-hidden="true" className="size-icon-sm" /> Brooklyn, NY
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-4">
@@ -40,7 +40,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
           </div>
         ) : (
           <div className="panel mt-6 flex flex-col items-center gap-2 py-10 text-center">
-            <SearchX size={28} className="mb-2 text-primary-hover" aria-hidden="true" />
+            <SearchX className="size-icon-display mb-2 text-primary-hover" aria-hidden="true" />
             <h3 className="font-semibold">No spots match these filters</h3>
             <p className="text-sm text-muted-foreground">Try a wider date range or clear the filters to see all spots.</p>
             <Button asChild variant="outline" className="mt-3"><Link href={`/${resultsTarget}`}>Clear filters</Link></Button>

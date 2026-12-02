@@ -31,7 +31,7 @@ The [hero backdrop](public/photos/kitchen-after-hours.webp) was generated with t
 
 - `mocks/types.ts` and `mocks/fixtures.ts` hold the marketplace contracts and seeded records.
 - `src/lib/marketplace/store.ts` owns fixture reads, browser persistence, and request transitions.
-- `src/theme/marketplace.css` holds the semantic theme tokens.
+- `src/theme/marketplace.css` is the source for colors, typography, the spacing scale, radii, and visual effects. Use the Tailwind scale for common values and add named tokens here for custom values. `src/theme/browse.css` applies the tokens to marketplace components.
 
 ## Checks
 

@@ -7,11 +7,15 @@ import { DayPicker, labelDayButton, type DateRange } from "react-day-picker";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-const wideCalendar = "(min-width: 760px)";
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
+function calendarViewport() {
+  const breakpoint = getComputedStyle(document.documentElement).getPropertyValue("--breakpoint-calendar");
+  return window.matchMedia(`(width >= ${breakpoint})`);
+}
+
 function watchWidth(change: () => void) {
-  const query = window.matchMedia(wideCalendar);
+  const query = calendarViewport();
   query.addEventListener("change", change);
   return () => query.removeEventListener("change", change);
 }
@@ -41,14 +45,17 @@ type RangeProps = {
 };
 
 export function DateRangePicker({ from, through, available, onChange }: RangeProps) {
-  const wide = useSyncExternalStore(watchWidth, () => window.matchMedia(wideCalendar).matches, () => false);
+  const wide = useSyncExternalStore(watchWidth, () => calendarViewport().matches, () => false);
   const [open, setOpen] = useState(false);
+  const [popoverGap, setPopoverGap] = useState(0);
   const [range, setRange] = useState<DateRange>();
   const [month, setMonth] = useState<Date>();
   const label = rangeLabel(from, through);
 
   function setPickerOpen(next: boolean) {
     if (next) {
+      const gap = getComputedStyle(document.documentElement).getPropertyValue("--calendar-popover-gap");
+      setPopoverGap(Number.parseFloat(gap) || 0);
       setRange(from || through ? {
         from: calendarDate(from || through),
         to: through ? calendarDate(through) : undefined,
@@ -72,9 +79,9 @@ export function DateRangePicker({ from, through, available, onChange }: RangePro
 
   const trigger = (
     <button type="button" className="search-segment flex w-full items-center gap-2.5 rounded-full px-3 text-left sm:px-4" aria-label={`Dates, ${label}`}>
-      <CalendarDays size={18} className="shrink-0 text-primary-hover" aria-hidden="true" />
+      <CalendarDays className="size-icon-md shrink-0 text-primary-hover" aria-hidden="true" />
       <span className="grid min-w-0">
-        <span className="text-[11px] font-semibold">Dates</span>
+        <span className="text-caption font-semibold">Dates</span>
         <span className="truncate text-xs text-muted-foreground sm:text-sm">{label}</span>
       </span>
     </button>
@@ -114,7 +121,7 @@ export function DateRangePicker({ from, through, available, onChange }: RangePro
   if (!wide) return (
     <Sheet open={open} onOpenChange={setPickerOpen}>
       <SheetTrigger asChild>{trigger}</SheetTrigger>
-      <SheetContent side="bottom" className="max-h-[95dvh] overflow-auto rounded-t-[2rem] bg-card px-4 pt-4 pb-5">
+      <SheetContent side="bottom" className="max-h-(--date-sheet-max-height) overflow-auto rounded-t-dialog bg-card px-4 pt-4 pb-5">
         <SheetHeader className="gap-1 px-1 pt-0 pb-0">
           <SheetTitle>Select dates</SheetTitle>
           <SheetDescription>Pick one day or a range.</SheetDescription>
@@ -128,8 +135,8 @@ export function DateRangePicker({ from, through, available, onChange }: RangePro
     <Popover.Root open={open} onOpenChange={setPickerOpen}>
       <Popover.Trigger asChild>{trigger}</Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="center" sideOffset={12} collisionPadding={12} aria-label="Select dates"
-          className="z-50 max-h-[var(--radix-popover-content-available-height)] overflow-auto rounded-[1.75rem] border border-border bg-card p-5 text-foreground shadow-[var(--shadow-overlay)]">
+        <Popover.Content align="center" sideOffset={popoverGap} collisionPadding={popoverGap} aria-label="Select dates"
+          className="z-50 max-h-(--radix-popover-content-available-height) overflow-auto rounded-xl border border-border bg-card p-5 text-foreground shadow-(--shadow-overlay)">
           <div className="mb-3 flex items-baseline justify-between gap-4 px-1">
             <h2 className="font-semibold">Select dates</h2>
             <p className="text-xs text-muted-foreground">Pick one day or a range.</p>

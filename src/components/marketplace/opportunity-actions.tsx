@@ -51,7 +51,7 @@ export function OpportunityActions({ listing, venueName, initialWindow }: { list
   return (
     <section className="panel self-start" aria-labelledby="spot-action-title">
       <div className="mb-4 flex items-center gap-2 text-primary-hover">
-        <FlaskConical size={15} aria-hidden="true" />
+        <FlaskConical aria-hidden="true" className="size-icon-sm" />
         <span className="text-xs font-semibold">{placement ? "Demo request" : "Demo estimate"}</span>
       </div>
       <h2 className="section-title" id="spot-action-title">{placement ? "Request this spot" : "Plan this spot"}</h2>
@@ -63,7 +63,7 @@ export function OpportunityActions({ listing, venueName, initialWindow }: { list
           </select>
         </label>
         <p className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-          <CalendarDays size={15} className="shrink-0" aria-hidden="true" /> {window.hours} ET · {capacityLabel(listing.format, window.capacity)}
+          <CalendarDays className="size-icon-sm shrink-0" aria-hidden="true" /> {window.hours} ET · {capacityLabel(listing.format, window.capacity)}
         </p>
         {listing.format === "placement" && role === "maker" && (
           <>
@@ -71,7 +71,7 @@ export function OpportunityActions({ listing, venueName, initialWindow }: { list
               Product
               <Input name="product" className="h-11" defaultValue="Cardamom shortbread" maxLength={100} required />
             </label>
-            <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-3">
+            <div className="grid grid-cols-(--columns-quantity-fields) gap-3">
               <label className="grid gap-1.5 text-sm font-medium">
                 Quantity
                 <Input name="quantity" className="h-11" type="number" min={1} max={window.capacity} step={1} value={quantity} onChange={(event) => setQuantity(event.target.value)} required />

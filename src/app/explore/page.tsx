@@ -24,8 +24,8 @@ export default function ExplorePage() {
         <h2 id="guide-title" className="section-title mb-4">On the counter</h2>
         <div className="grid gap-4">
           {guide.map(({ appearance, maker, product, venue }) => (
-            <Link key={appearance.slug} href={`/explore/${appearance.slug}`} className="group grid max-w-4xl overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-[1fr_1.12fr]">
-              <div className="relative aspect-[1.6] overflow-hidden bg-muted sm:aspect-auto sm:min-h-65">
+            <Link key={appearance.slug} href={`/explore/${appearance.slug}`} className="group grid max-w-4xl overflow-hidden rounded-xl border border-border bg-card sm:grid-cols-(--columns-explore-card)">
+              <div className="relative aspect-listing overflow-hidden bg-muted sm:aspect-auto sm:min-h-65">
                 <MarketplacePhoto photo={appearance.photo} sizes="(min-width: 900px) 435px, (min-width: 640px) 50vw, 100vw" preload />
               </div>
               <div className="p-5 sm:self-center sm:p-7">
@@ -33,12 +33,12 @@ export default function ExplorePage() {
                 <h3 className="section-title mt-3 group-hover:text-primary-hover">{product.name}</h3>
                 <p className="mt-1 text-sm font-medium">{maker.name} at {venue.name}</p>
                 <div className="mt-4 grid gap-2 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-2"><CalendarDays size={15} aria-hidden="true" /> {displayDate(appearance.date)} · {appearance.hours} ET</span>
-                  <span className="flex items-center gap-2"><MapPin size={15} aria-hidden="true" /> {neighborhoods[venue.neighborhood]}, Brooklyn</span>
+                  <span className="flex items-center gap-2"><CalendarDays aria-hidden="true" className="size-icon-sm" /> {displayDate(appearance.date)} · {appearance.hours} ET</span>
+                  <span className="flex items-center gap-2"><MapPin aria-hidden="true" className="size-icon-sm" /> {neighborhoods[venue.neighborhood]}, Brooklyn</span>
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-3 border-t border-border pt-4 text-sm font-semibold">
                   {money(appearance.priceCents)} at the counter
-                  <span className="grid size-8 place-items-center rounded-full border border-border text-primary-hover group-hover:bg-primary group-hover:text-primary-foreground"><ArrowUpRight size={16} aria-hidden="true" /></span>
+                  <span className="grid size-8 place-items-center rounded-full border border-border text-primary-hover group-hover:bg-primary group-hover:text-primary-foreground"><ArrowUpRight aria-hidden="true" className="size-icon-md" /></span>
                 </div>
               </div>
             </Link>

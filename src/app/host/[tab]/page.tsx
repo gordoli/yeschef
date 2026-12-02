@@ -20,11 +20,11 @@ export default async function HostPage({ params }: PageProps<"/host/[tab]">) {
     <div className="pt-7 sm:pt-9">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-secondary px-5 py-5 sm:px-7">
         <div>
-          <p className="mb-1 flex items-center gap-2 text-xs font-medium"><Store size={15} aria-hidden="true" /> Host workspace</p>
+          <p className="mb-1 flex items-center gap-2 text-xs font-medium"><Store aria-hidden="true" className="size-icon-sm" /> Host workspace</p>
           <h1 className="page-title">{demoAccounts.host.organization.name}</h1>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-input/40 bg-card px-3 py-2 text-xs font-medium">
-          <FlaskConical size={15} className="text-primary-hover" aria-hidden="true" /> Demo venue
+          <FlaskConical className="size-icon-sm text-primary-hover" aria-hidden="true" /> Demo venue
         </span>
       </div>
       <RoleGate role="host">
@@ -36,7 +36,7 @@ export default async function HostPage({ params }: PageProps<"/host/[tab]">) {
           ))}
         </nav>
         {tab === "requests" && (
-          <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1.6fr)_minmax(16rem,1fr)]">
+          <div className="grid items-start gap-5 md:grid-cols-(--columns-host)">
             <section aria-labelledby="incoming">
               <h2 id="incoming" className="section-title mb-3.5">Incoming requests</h2>
               <RequestList role="host" />
@@ -61,7 +61,7 @@ export default async function HostPage({ params }: PageProps<"/host/[tab]">) {
             <ul className="grid gap-3 sm:grid-cols-2">
               {opportunities.flatMap(({ listing }) => listing.windows.map((window) => (
                 <li className="panel" key={window.id}>
-                  <p className="flex items-center gap-2 font-semibold"><CalendarDays size={17} aria-hidden="true" /> {displayDate(window.date)}, {window.date.slice(0, 4)}</p>
+                  <p className="flex items-center gap-2 font-semibold"><CalendarDays aria-hidden="true" className="size-icon-md" /> {displayDate(window.date)}, {window.date.slice(0, 4)}</p>
                   <p className="mt-2 text-sm text-muted-foreground">{listing.title} · {window.hours} ET · {window.capacity} units</p>
                 </li>
               )))}

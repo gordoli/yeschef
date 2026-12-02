@@ -39,15 +39,15 @@ export function Header() {
     <header className={pathname === "/" ? "site-header site-header--hero" : "site-header border-b border-border"}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3 focus:text-foreground">Skip to content</a>
       <div className="site-width grid grid-cols-[1fr_auto] items-center gap-x-3 sm:grid-cols-[auto_1fr_auto] lg:gap-x-8">
-        <Link href="/" className="my-3 inline-flex w-fit items-center gap-2.5 text-[1.45rem] font-semibold tracking-[-0.07em] text-primary-hover">
+        <Link href="/" className="my-3 inline-flex w-fit items-center gap-2.5 text-brand font-semibold tracking-brand text-primary-hover">
           <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
-            <ChefHat size={22} strokeWidth={1.8} aria-hidden="true" />
+            <ChefHat strokeWidth={1.8} aria-hidden="true" className="size-icon-brand" />
           </span>
           YesChef
         </Link>
         <nav aria-label="Main navigation" className="col-span-2 row-start-2 flex flex-wrap items-stretch justify-center gap-x-2 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:gap-x-4 lg:gap-x-7">
           {links.map(({ href, label, active }) => (
-            <Link key={href} href={href} aria-current={active ? "page" : undefined} className="nav-link relative inline-flex min-h-11 items-center whitespace-nowrap text-[10px] font-medium text-muted-foreground hover:text-primary-hover sm:min-h-[66px] sm:text-xs lg:text-sm">
+            <Link key={href} href={href} aria-current={active ? "page" : undefined} className="nav-link relative inline-flex min-h-11 items-center whitespace-nowrap text-micro font-medium text-muted-foreground hover:text-primary-hover sm:min-h-header-nav sm:text-xs lg:text-sm">
               {label}
             </Link>
           ))}

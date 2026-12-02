@@ -21,7 +21,7 @@ const statuses: Record<RequestStatus, { label: string; classes: string }> = {
 
 function StatusBadge({ request }: { request: PlacementRequest }) {
   const { label, classes } = statuses[getRequestStatus(request)];
-  return <Badge className={`min-h-7 px-2.5 text-[11px] text-foreground ${classes}`}>{label}</Badge>;
+  return <Badge className={`min-h-7 px-2.5 text-caption text-foreground ${classes}`}>{label}</Badge>;
 }
 
 export function RoleGate({ role, children }: { role: DemoRole; children: ReactNode }) {
@@ -50,7 +50,7 @@ export function RequestList({ role }: { role: DemoRole }) {
 
   if (!requests.length) return (
     <div className="panel py-9 text-center">
-      <Inbox className="mx-auto mb-3 text-primary-hover" size={30} aria-hidden="true" />
+      <Inbox className="size-icon-display mx-auto mb-3 text-primary-hover" aria-hidden="true" />
       <h2 className="text-lg font-semibold">{role === "host" ? "No incoming requests yet" : "No requests yet"}</h2>
       <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
         {role === "host" ? "When Mina proposes a batch at Juniper Café, her request appears here." : "Find a counter slot and propose a batch to get started."}
@@ -134,7 +134,7 @@ function RequestAction({ request, role }: { request: PlacementRequest; role: Dem
 
   if (status === "accepted") return (
     <section className="rounded-xl border border-border bg-accent p-5">
-      <h2 className="flex items-center gap-2 text-base font-semibold"><CheckCircle2 size={18} className="shrink-0" aria-hidden="true" /> Accepted · review pending</h2>
+      <h2 className="flex items-center gap-2 text-base font-semibold"><CheckCircle2 className="size-icon-md shrink-0" aria-hidden="true" /> Accepted · review pending</h2>
       <p className="mt-2 text-sm leading-relaxed">Both sides accepted revision {offer?.terms.revision}. The request is awaiting operations review before confirmation.</p>
     </section>
   );
@@ -150,7 +150,7 @@ function RequestAction({ request, role }: { request: PlacementRequest; role: Dem
 
   return (
     <form onSubmit={submit} className="panel grid gap-4">
-      <p className="flex items-center gap-2 text-xs font-semibold text-primary-hover"><FlaskConical size={15} aria-hidden="true" /> Demo action</p>
+      <p className="flex items-center gap-2 text-xs font-semibold text-primary-hover"><FlaskConical aria-hidden="true" className="size-icon-sm" /> Demo action</p>
       <h2 className="section-title">{isComposing ? "Send a wholesale offer" : "Respond to offer"}</h2>
       {isComposing ? (
         <>
@@ -179,7 +179,7 @@ export function RequestDetail({ id, role }: { id: string; role: DemoRole }) {
   return (
     <div className="pt-6 sm:pt-8">
       <Link href={requestPaths[role]} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary-hover hover:underline">
-        <ArrowLeft size={16} aria-hidden="true" /> {role === "maker" ? "Back to my requests" : "Back to incoming requests"}
+        <ArrowLeft aria-hidden="true" className="size-icon-md" /> {role === "maker" ? "Back to my requests" : "Back to incoming requests"}
       </Link>
       <RoleGate role={role}>
         {request ? <RequestContent key={request.id} request={request} role={role} /> : (
@@ -201,16 +201,16 @@ function RequestContent({ request, role }: { request: PlacementRequest; role: De
       <div className="mt-2 mb-5 grid gap-2.5 sm:mb-7">
         <StatusBadge request={request} />
         <h1 className="page-title break-words">{proposal.productName}</h1>
-        <p className="flex items-center gap-2 text-sm text-muted-foreground"><CalendarDays size={16} className="shrink-0" aria-hidden="true" /> {venue.name} · {displayDate(window.date)}, {window.date.slice(0, 4)}</p>
+        <p className="flex items-center gap-2 text-sm text-muted-foreground"><CalendarDays className="size-icon-md shrink-0" aria-hidden="true" /> {venue.name} · {displayDate(window.date)}, {window.date.slice(0, 4)}</p>
       </div>
-      <div className="grid items-start gap-5 md:grid-cols-[minmax(0,1.5fr)_minmax(17rem,1fr)] lg:gap-7">
+      <div className="grid items-start gap-5 md:grid-cols-(--columns-request-detail) lg:gap-7">
         {offer && <OfferTerms terms={offer.terms} />}
         <div className="md:col-start-2 md:row-start-1 md:row-span-2">
           <RequestAction request={request} role={role} />
         </div>
         <div className={offer ? "md:col-start-1" : "-order-1"}>
           <section className="panel" aria-labelledby="proposal-title">
-            <h2 id="proposal-title" className="section-title flex items-center gap-2"><ClipboardList size={20} aria-hidden="true" /> Batch proposal</h2>
+            <h2 id="proposal-title" className="section-title flex items-center gap-2"><ClipboardList aria-hidden="true" className="size-icon-lg" /> Batch proposal</h2>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               <DetailItem label="Maker">{maker.name}</DetailItem>
               <DetailItem label="Opportunity">{listing.title}</DetailItem>

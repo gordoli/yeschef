@@ -45,3 +45,195 @@
   --glass-backdrop: blur(12px) saturate(1.55);
   --shadow-overlay: 0 20px 55px -22px color-mix(in srgb, var(--midnight) 48%, transparent);
 }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-format-popup: var(--format-popup);
+  --color-format-placement: var(--format-placement);
+  --color-format-prep: var(--format-prep);
+  --radius-sm: calc(var(--radius) - var(--spacing));
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + var(--spacing));
+  --radius-xl: var(--radius-card);
+  --color-overlay: var(--overlay-scrim);
+}
+
+@theme static {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --spacing: 0.25rem;
+  --spacing-header-nav: 4.125rem;
+  --spacing-hero-search: 37rem;
+  --spacing-prd-table: 36rem;
+  --spacing-icon-xs: 0.8125rem;
+  --spacing-icon-sm: 0.875rem;
+  --spacing-icon-md: 1rem;
+  --spacing-icon-lg: 1.25rem;
+  --spacing-icon-brand: 1.375rem;
+  --spacing-icon-display: 1.75rem;
+  --text-micro: 0.625rem;
+  --text-caption: 0.6875rem;
+  --text-card-heading: 1.1rem;
+  --text-brand: 1.45rem;
+  --text-page-heading: clamp(2.25rem, 5.4vw, 4.35rem);
+  --text-page-heading--line-height: 1.08;
+  --text-section-heading: clamp(1.35rem, 3vw, 1.65rem);
+  --text-theme-sample: clamp(1.6rem, 4vw, 3.25rem);
+  --tracking-title: -0.075em;
+  --tracking-brand: -0.07em;
+  --tracking-brand-small: -0.055em;
+  --tracking-heading: -0.045em;
+  --tracking-card-heading: -0.04em;
+  --radius-dialog: 2rem;
+  --aspect-listing: 8 / 5;
+  --aspect-detail: 31 / 20;
+  --breakpoint-calendar: 47.5rem;
+  --breakpoint-compact: 22.5rem;
+}
+
+:root {
+  /* Layout and component dimensions */
+  --content-width: 76rem;
+  --page-gutters: calc(var(--spacing) * 12);
+  --page-gutters-mobile: calc(var(--spacing) * 8);
+  --content-container: min(100% - var(--page-gutters), var(--content-width));
+  --hero-content-width: 83rem;
+  --hero-padding: 9rem 7rem;
+  --hero-padding-mobile: 10rem 6rem;
+  --hero-content-gap: clamp(1.4rem, 3.6vw, 3rem);
+  --hero-nav-mobile-height: 2.35rem;
+  --results-min-height: calc(100svh - 7rem);
+  --results-padding: clamp(2.5rem, 6vw, 5rem);
+  --date-sheet-max-height: 95dvh;
+  --calendar-day-size: 2.4rem;
+  --calendar-day-size-compact: 2.25rem;
+  --calendar-button-inset: 0.1rem;
+  --calendar-month-gap: 1.4rem;
+  --calendar-label-size: 0.8125rem;
+  --calendar-heading-size: 0.925rem;
+  --calendar-marker-size: 0.24rem;
+  --calendar-popover-gap: 12px;
+  --filter-pad: clamp(0.65rem, 2vw, 1.15rem);
+  --filter-icon-gap: 0.42rem;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --hairline: 1px;
+  --checker-size: 11px;
+  --prd-list-indent: 1.4rem;
+  --prd-list-gap: 0.4rem;
+  --columns-spot-detail: minmax(0, 1.5fr) minmax(18rem, 1fr);
+  --columns-request-detail: minmax(0, 1.5fr) minmax(17rem, 1fr);
+  --columns-explore-detail: minmax(0, 1.4fr) minmax(17rem, 1fr);
+  --columns-host: minmax(0, 1.6fr) minmax(16rem, 1fr);
+  --columns-explore-card: 1fr 1.12fr;
+  --columns-quantity-fields: minmax(0, 1fr) minmax(0, 1.15fr);
+
+  /* Display typography */
+  --hero-title-size: clamp(2.9rem, 15.5vw, 13.5rem);
+  --hero-title-leading: 0.91;
+  --hero-title-tracking: -0.053em;
+  --hero-title-tracking-mobile: -0.06em;
+  --hero-title-gap: 0.18em;
+  --hero-title-optical-offset: -0.02em;
+  --results-title-size: clamp(1.75rem, 4.25vw, 3.5rem);
+  --results-title-leading: 1.05;
+  --results-title-tracking: -0.048em;
+  --results-title-word-spacing: 0.07em;
+
+  /* Glass, surfaces, and photographic treatments */
+  --overlay-scrim: color-mix(in srgb, var(--midnight) 55%, transparent);
+  --hero-header-surface: linear-gradient(to bottom, color-mix(in srgb, var(--hero-ink) 64%, transparent), transparent);
+  --hero-role-border: color-mix(in srgb, var(--snow) 55%, transparent);
+  --hero-role-surface: color-mix(in srgb, var(--hero-ink) 58%, transparent);
+  --hero-photo-position: 57% 53%;
+  --hero-photo-filter: brightness(0.85) saturate(0.7) blur(2px);
+  --hero-photo-grade:
+    radial-gradient(ellipse at 4% 15%, color-mix(in srgb, var(--hero-blue) 63%, transparent), transparent 67%),
+    radial-gradient(ellipse at 100% 74%, color-mix(in srgb, var(--hero-rose) 61%, transparent), transparent 63%);
+  --hero-photo-shading:
+    linear-gradient(to bottom, transparent 64%, var(--hero-ink) 100%),
+    linear-gradient(110deg, color-mix(in srgb, var(--hero-ink) 51%, transparent), color-mix(in srgb, var(--hero-ink) 16%, transparent));
+  --hero-blend-height: 55%;
+  --hero-title-shadow: 0 0.065em 0.21em color-mix(in srgb, var(--hero-ink) 53%, transparent);
+  --glass-dark-border: color-mix(in srgb, var(--snow) 58%, transparent);
+  --glass-dark-surface:
+    radial-gradient(ellipse at 25% 10%, color-mix(in srgb, var(--snow) 42%, transparent), transparent 55%),
+    radial-gradient(ellipse at 92% 98%, color-mix(in srgb, var(--hero-rose) 40%, transparent), transparent 57%),
+    color-mix(in srgb, var(--periwinkle) 18%, transparent);
+  --glass-dark-shadow:
+    inset 0 1px 1px color-mix(in srgb, var(--snow) 70%, transparent),
+    inset 0 -3px 7px color-mix(in srgb, var(--hero-word-accent) 25%, transparent),
+    0 5px 20px color-mix(in srgb, var(--hero-ink) 48%, transparent);
+  --glass-light-border: color-mix(in srgb, var(--pill-edge) 89%, var(--snow));
+  --glass-light-reflection:
+    radial-gradient(ellipse at 30% 3%, var(--snow), transparent 58%),
+    radial-gradient(ellipse at 90% 106%, color-mix(in srgb, var(--blush) 52%, transparent), transparent 54%);
+  --glass-light-fill:
+    linear-gradient(173deg, transparent 46%, color-mix(in srgb, var(--periwinkle) 67%, transparent)),
+    color-mix(in srgb, var(--snow) 60%, transparent);
+  --glass-selected-fill:
+    linear-gradient(173deg, transparent 46%, color-mix(in srgb, color-mix(in srgb, var(--periwinkle) 69%, var(--cobalt)) 67%, transparent)),
+    color-mix(in srgb, var(--periwinkle) 81%, transparent);
+  --glass-light-highlight: inset 0 1px 2px var(--snow), 0 4px 8px color-mix(in srgb, var(--midnight) 11%, transparent);
+  --glass-light-shadow: inset 0 -2px 5px color-mix(in srgb, var(--pill-edge) 62%, transparent), var(--glass-light-highlight);
+  --glass-selected-shadow: inset 0 -2px 5px color-mix(in srgb, var(--pill-edge-selected) 62%, transparent), var(--glass-light-highlight);
+  --glass-pressed-shadow: inset 0 1px 3px color-mix(in srgb, var(--pill-edge) 65%, transparent);
+  --glass-selected-pressed-shadow: inset 0 1px 3px color-mix(in srgb, var(--pill-edge-selected) 65%, transparent);
+  --search-surface: color-mix(in srgb, var(--ice) 96%, var(--periwinkle));
+  --search-segment-hover: color-mix(in srgb, var(--snow) 73%, var(--periwinkle));
+  --search-shadow: 0 var(--spacing) 0 var(--pill-edge), var(--shadow-overlay);
+  --listing-shadow: 0 2px 0 color-mix(in srgb, var(--border) 28%, transparent);
+
+  /* Motion */
+  --motion-reduced: 0.01ms;
+  --motion-interaction: 160ms;
+  --motion-rise: 0.6rem;
+  --motion-results-rise: 1.4rem;
+  --motion-results-start-opacity: 0.2;
+  --motion-results-reveal-range: entry 4% cover 30%;
+  --motion-glass-hover: translateY(-1px);
+  --motion-glass-press: translateY(1px) scale(0.97);
+  --hero-arrive-duration: 900ms;
+  --hero-arrive-ease: cubic-bezier(.2, .7, .22, 1);
+  --hero-arrive-rise: 0.14em;
+  --hero-arrive-blur: 9px;
+  --hero-word-stagger: 110ms;
+  --hero-float-duration: 5.7s;
+  --hero-float-rise: -0.025em;
+  --hero-controls-duration: 700ms;
+  --hero-search-delay: 180ms;
+  --hero-arrow-arrive-delay: 350ms;
+  --hero-bounce-delay: calc(var(--hero-controls-duration) + var(--hero-arrow-arrive-delay));
+  --hero-bounce-duration: 2.35s;
+  --hero-bounce-down: translateY(8px) scale(1.04, 0.98);
+  --hero-bounce-rebound: translateY(-2px) scale(0.99, 1.02);
+  --hero-exit-distance: 0.76;
+  --hero-exit-backdrop-fade: 0.85;
+  --hero-exit-title-fade: 1.5;
+  --hero-exit-search-fade: 1.11;
+  --hero-exit-arrow-fade: 2;
+  --hero-exit-title-spread: 15vw;
+  --hero-exit-title-rise: -18vh;
+  --hero-exit-title-tilt: 10deg;
+  --hero-exit-search-rise: -9vh;
+  --hero-photo-overscan: 1.04;
+  --hero-exit-photo-zoom: 0.12;
+  --hero-exit-photo-pan: 4%;
+}

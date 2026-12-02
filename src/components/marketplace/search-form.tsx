@@ -29,18 +29,18 @@ export function SearchForm({ filters, availability }: { filters: Filters; availa
 
   return (
     <>
-      <form aria-label="Search spots" className="hero-options grid grid-cols-2 items-stretch gap-1.5 rounded-[2rem] p-2 text-foreground sm:grid-cols-[1fr_1fr_auto] sm:rounded-full" onSubmit={submit}>
+      <form aria-label="Search spots" className="hero-options grid grid-cols-2 items-stretch gap-1.5 rounded-dialog p-2 text-foreground sm:grid-cols-[1fr_1fr_auto] sm:rounded-full" onSubmit={submit}>
         <div className="search-segment relative flex min-w-0 items-center gap-2 rounded-full px-3 sm:gap-2.5 sm:px-4">
-          <Store size={18} className="shrink-0 text-primary-hover" aria-hidden="true" />
+          <Store className="size-icon-md shrink-0 text-primary-hover" aria-hidden="true" />
           <div className="grid min-w-0 flex-1">
-            <label className="text-[11px] font-semibold" htmlFor="search-venue">Venue type</label>
+            <label className="text-caption font-semibold" htmlFor="search-venue">Venue type</label>
             <span className="relative grid min-w-0">
               <select id="search-venue" className="w-full appearance-none rounded-full bg-transparent pr-4 text-xs text-muted-foreground sm:text-sm"
                 value={venue} onChange={(event) => setVenue(readFilters({ venue: event.target.value }).venue)}>
                 <option value="">Any venue</option>
                 {Object.entries(venueTypes).map(([value, text]) => <option key={value} value={value}>{text}</option>)}
               </select>
-              <ChevronDown size={13} className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+              <ChevronDown className="size-icon-xs pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             </span>
           </div>
         </div>
@@ -74,15 +74,15 @@ export function ResultFilters({ filters }: { filters: Filters }) {
           return (
             <button key={format} type="button" className="filter-pill" aria-pressed={filters.format === format}
               onClick={() => apply({ ...filters, format })}>
-              <Icon size={15} aria-hidden="true" /> {format ? formats[format] : "All spots"}
+              <Icon aria-hidden="true" className="size-icon-sm" /> {format ? formats[format] : "All spots"}
             </button>
           );
         })}
       </div>
       <div className="filter-pill relative" data-active={Boolean(filters.neighborhood)}>
-        <MapPin size={15} aria-hidden="true" />
+        <MapPin aria-hidden="true" className="size-icon-sm" />
         <span aria-hidden="true">{filters.neighborhood ? neighborhoods[filters.neighborhood] : "All Brooklyn"}</span>
-        <ChevronDown size={13} aria-hidden="true" />
+        <ChevronDown aria-hidden="true" className="size-icon-xs" />
         <label htmlFor="search-neighborhood" className="sr-only">Neighborhood</label>
         <select id="search-neighborhood" className="absolute inset-0 size-full opacity-0"
           value={filters.neighborhood} onChange={(event) => apply(readFilters({ ...filters, neighborhood: event.target.value }))}>

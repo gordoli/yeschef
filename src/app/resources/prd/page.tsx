@@ -14,7 +14,7 @@ export default async function ProductRequirementsPage() {
   return (
     <div className="pt-7 sm:pt-10">
       <Link href="/resources" className="mb-5 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary-hover hover:underline">
-        <ArrowLeft size={16} aria-hidden="true" /> Back to resources
+        <ArrowLeft aria-hidden="true" className="size-icon-md" /> Back to resources
       </Link>
       <article className="prd-content panel">
         <Markdown remarkPlugins={[remarkGfm]} components={{
