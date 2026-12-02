@@ -54,6 +54,18 @@ The following images were also generated with the built-in ImageGen tool.
 > Use case: photorealistic-natural. Wide 3:2 food editorial photograph of a bright shared commercial prep kitchen in the morning. In the foreground, a stainless workbench holds a digital scale with an unreadable display, metal mixing bowls, blood oranges and several neatly arranged dough portions. A clean commercial oven and rolling rack sit in the background. No people in frame. Crisp cool window light and faint warm highlights, tactile film texture, documentary composition with the workbench centered. No legible text, signage, logos, or watermarks.
 
 
+**Crew and Spaces backdrops**
+
+Both hero images were generated with the built-in ImageGen tool and saved as WebP.
+
+[`crew-hero.webp`](public/photos/crew-hero.webp)
+
+> Use case: photorealistic-natural. Create a wide 16:9 full-bleed hero photograph for YesChef Crew, a site where chefs find cooks. A tight kitchen team in the middle of dinner service at a Brooklyn open kitchen, seen from across the stainless pass at counter height. Two apron-clad adult cooks work in profile at the opposing edges of the frame, one plating and the other passing a pan, with softly drifting steam, a long steel counter, and warm pinpoints from heat lamps. Give the central half of the frame quiet, dark, mid-tone-blue negative space where a large white title will sit. Readable silhouettes near the central area on mobile crop. Documentary 35mm look, natural body language, tactile materials, lightly soft lens, cool inky shadows, a little copper and burgundy warmth. Cinematic photography only, no type, logos, graphics, or watermarks.
+
+[`spaces-hero.webp`](public/photos/spaces-hero.webp)
+
+> Use case: photorealistic-natural. Create a wide 16:9 full-bleed hero photograph for YesChef Spaces, a site where cooks find kitchens and venues. An empty Brooklyn dining room and open kitchen just before opening, viewed straight in through an archway. On the left are tall street-facing windows with soft blue dusk light and bentwood chairs, on the right there is a warm stainless prep counter, pale tile, and a few amber pendant lights. Center the sightline on the dim kitchen opening and keep the central half subdued, low contrast, and free of individual bright fixtures so white headline type can overlay it. Wide eye-level environmental composition, deep ink and slate shadows with honey-colored light, softly focused cinematic 35mm realism. Photo only. No people, letters, signage, logos, or watermark.
+
 ## Checks
 
 ```sh

@@ -16,8 +16,8 @@
     animation: status-in var(--motion-enter-duration) var(--motion-enter-ease);
   }
 
-  .direction-switch::before {
-    transition: translate var(--motion-enter-duration) var(--motion-enter-ease),
+  .direction-link::after {
+    transition: scale var(--motion-enter-duration) var(--motion-enter-ease),
       opacity var(--motion-interaction) ease-out;
   }
 
@@ -27,6 +27,10 @@
 
   .motion-photo {
     transition: scale var(--motion-enter-duration) var(--motion-enter-ease);
+  }
+
+  .hero-actions {
+    animation: rise-in var(--hero-controls-duration) var(--hero-arrive-ease) var(--hero-arrow-arrive-delay) backwards;
   }
 
   .motion-lift:is(:focus-visible, :focus-within) {

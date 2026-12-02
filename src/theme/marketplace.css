@@ -130,6 +130,9 @@
 
   /* Display typography */
   --hero-title-size: clamp(2.9rem, 15.5vw, 13.5rem);
+  --hero-direction-title-size: clamp(2.75rem, 10vw, 8.75rem);
+  --hero-direction-gap: clamp(1rem, 3vw, 1.75rem);
+  --hero-direction-summary-width: 32rem;
   --hero-tagline-size: clamp(1rem, 2.4vw, 1.65rem);
   --hero-title-leading: 0.91;
   --hero-title-tracking: -0.053em;
@@ -144,9 +147,12 @@
   /* Glass, surfaces, and photographic treatments */
   --overlay-scrim: color-mix(in srgb, var(--midnight) 55%, transparent);
   --hero-header-surface: linear-gradient(to bottom, color-mix(in srgb, var(--hero-ink) 64%, transparent), transparent);
-  --hero-nav-hover: color-mix(in srgb, var(--snow) 18%, transparent);
   --hero-blend-height: 55%;
   --hero-photo-position: 57% 53%;
+  --hero-crew-photo-position: 53% 50%;
+  --hero-spaces-photo-position: 50% 51%;
+  --hero-crew-photo-position-mobile: 28% 50%;
+  --hero-spaces-photo-position-mobile: 70% 51%;
   --hero-photo-filter: brightness(0.85) saturate(0.7) blur(2px);
   --hero-photo-grade:
     radial-gradient(ellipse at 4% 15%, color-mix(in srgb, var(--hero-blue) 63%, transparent), transparent 67%),
@@ -154,6 +160,12 @@
   --hero-photo-shading:
     linear-gradient(to bottom, transparent 64%, var(--hero-ink) 100%),
     linear-gradient(110deg, color-mix(in srgb, var(--hero-ink) 51%, transparent), color-mix(in srgb, var(--hero-ink) 16%, transparent));
+  --hero-direction-photo-shading:
+    radial-gradient(ellipse at center, color-mix(in srgb, var(--hero-ink) 52%, transparent), transparent 82%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--hero-ink) 20%, transparent), color-mix(in srgb, var(--hero-ink) 32%, transparent) 58%, var(--hero-ink));
+  --hero-action-outline: color-mix(in srgb, var(--snow) 58%, transparent);
+  --hero-action-surface: color-mix(in srgb, var(--hero-ink) 44%, transparent);
+  --hero-action-hover: color-mix(in srgb, var(--hero-ink) 72%, transparent);
   --hero-title-shadow: 0 0.065em 0.21em color-mix(in srgb, var(--hero-ink) 53%, transparent);
   --glass-dark-border: color-mix(in srgb, var(--snow) 58%, transparent);
   --glass-dark-surface:

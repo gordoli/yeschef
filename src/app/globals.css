@@ -69,37 +69,28 @@
     @apply col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1;
   }
 
-  .direction-switch {
-    position: relative;
-    isolation: isolate;
-    background: var(--muted);
+  .direction-link {
+    color: var(--muted-foreground);
   }
 
-  .direction-switch::before {
+  .direction-link:is(:hover, [aria-current="page"]) {
+    color: var(--foreground);
+  }
+
+  .direction-link::after {
     position: absolute;
-    z-index: -1;
-    inset: var(--spacing) auto var(--spacing) var(--spacing);
-    width: calc((100% - var(--spacing) * 2) / 2);
+    inset: auto 0 var(--spacing);
+    height: var(--focus-width);
     border-radius: var(--radius-pill);
-    background: var(--primary);
+    background: currentColor;
+    scale: 0 1;
     opacity: 0;
     content: "";
   }
 
-  .direction-switch:has(.direction-link[aria-current="page"])::before {
+  .direction-link:is(:hover, [aria-current="page"])::after {
+    scale: 1;
     opacity: 1;
-  }
-
-  .direction-switch:has(.direction-link:last-child[aria-current="page"])::before {
-    translate: 100% 0;
-  }
-
-  .direction-link:hover:not([aria-current="page"]) {
-    background: var(--card);
-  }
-
-  .direction-link[aria-current="page"] {
-    color: var(--primary-foreground);
   }
 
   .demo-link {

@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import type { CookProfile, CrewResponse, CrewShift } from "@mocks/types";
+import { MarketHero } from "@/components/site/market-hero";
 import { Button } from "@/components/ui/button";
 import { displayDate, money, timeRange } from "@/features/shared/format";
-import { Feedback, Field, Status, useDemoAction, WorkspaceHeader } from "@/features/shared/workspace";
+import { Feedback, Field, Status, useDemoAction, WorkspaceViews } from "@/features/shared/workspace";
 import { crewActors } from "./catalog";
 import { answerBooking, applyForShift, crewStatuses, isShiftBooked, offerBooking, useCrew } from "./data";
 import { CookIdentity, PortfolioForm } from "./portfolio";
@@ -90,82 +92,97 @@ export function CrewWorkspace({ sous, cookId }: { sous: boolean; cookId: string 
   const myResponses = responses.filter((response) => response.cookId === cookId);
 
   return (
-    <div className="grid gap-8 py-8 sm:gap-12 sm:py-12">
-      <WorkspaceHeader label="Crew" title={sous ? "Find a shift" : "Find a sous chef"}
-        summary={sous ? "Apply for a shift, review offers, and share a portfolio that shows how you work." : "Browse independent cooks, post an open shift, or book someone directly from their portfolio."}
-        views={views} active={sous ? sousView : chefView} />
-      {sous && cook ? (
-        <>
-          <div className="max-w-xs">
-            <Field label="Demo cook">
-              <select value={cookId} className="demo-control" onChange={(event) => router.replace(`${sousHref}&cook=${event.target.value}`, { scroll: false })}>
-                {profiles.map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
-              </select>
-            </Field>
-          </div>
-          <div key={cookId} className="motion-enter grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
-            <div className="grid gap-8">
-              <section id="crew-activity" className="grid scroll-mt-6 gap-4" aria-labelledby="crew-activity-title">
-                <h2 id="crew-activity-title" className="section-title">Applications and offers</h2>
-                {myResponses.length === 0 && <p className="text-sm text-muted-foreground">Your applications and booking offers will show up here.</p>}
-                {myResponses.map((response) => {
-                  const shift = shifts.find((item) => item.id === response.shiftId);
-                  return shift && <SousShift key={response.id} shift={shift} response={response} cookId={cookId} />;
-                })}
-              </section>
-              <section className="grid gap-4" aria-labelledby="open-shifts">
-                <h2 id="open-shifts" className="section-title">Open shifts at {crewActors.kitchen}</h2>
-                {openShifts.length === 0 && <p className="text-sm text-muted-foreground">You’re caught up on open shifts.</p>}
-                {openShifts.map((shift) => <SousShift key={shift.id} shift={shift} cookId={cookId} />)}
+    <div className="hero-page">
+      <MarketHero direction="crew" photo="/photos/crew-hero.webp"
+        title={sous ? ["Find a", "shift"] : ["Find your", "crew"]}
+        summary={sous ? "Pick up a shift that fits the way you cook." : "Find independent cooks for a prep shift, a pop-up, or a full house."}
+        actions={<>
+          <a className="hero-cta" href={sous ? "#open-shifts" : "#roster"}>
+            {sous ? "See open shifts" : "Browse cooks"} <ArrowDown aria-hidden="true" className="size-icon-md" />
+          </a>
+          <a className="hero-cta hero-cta--secondary" href={sous ? "#my-portfolio" : "#post-shift"}>
+            {sous ? "Edit portfolio" : "Post a shift"}
+          </a>
+        </>} />
+      <div className="site-width grid gap-8 py-8 sm:gap-12 sm:py-12">
+        <WorkspaceViews views={views} active={sous ? sousView : chefView} />
+        {sous && cook ? (
+          <>
+            <div className="max-w-xs">
+              <Field label="Demo cook">
+                <select value={cookId} className="demo-control" onChange={(event) => router.replace(`${sousHref}&cook=${event.target.value}`, { scroll: false })}>
+                  {profiles.map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
+                </select>
+              </Field>
+            </div>
+            <div key={cookId} className="motion-enter grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+              <div className="grid gap-8">
+                <section id="crew-activity" className="grid scroll-mt-6 gap-4" aria-labelledby="crew-activity-title">
+                  <h2 id="crew-activity-title" className="section-title">Applications and offers</h2>
+                  {myResponses.length === 0 && <p className="text-sm text-muted-foreground">Your applications and booking offers will show up here.</p>}
+                  {myResponses.map((response) => {
+                    const shift = shifts.find((item) => item.id === response.shiftId);
+                    return shift && <SousShift key={response.id} shift={shift} response={response} cookId={cookId} />;
+                  })}
+                </section>
+                <section id="open-shifts" className="grid scroll-mt-6 gap-4" aria-labelledby="open-shifts-title">
+                  <h2 id="open-shifts-title" className="section-title">Open shifts at {crewActors.kitchen}</h2>
+                  {openShifts.length === 0 && <p className="text-sm text-muted-foreground">You’re caught up on open shifts.</p>}
+                  {openShifts.map((shift) => <SousShift key={shift.id} shift={shift} cookId={cookId} />)}
+                </section>
+              </div>
+              <section id="my-portfolio" className="grid scroll-mt-6 gap-4" aria-labelledby="portfolio-title">
+                <h2 id="portfolio-title" className="section-title">My portfolio</h2>
+                <PortfolioForm profile={cook} />
               </section>
             </div>
-            <section className="panel grid gap-4" aria-labelledby="my-portfolio">
-              <h2 id="my-portfolio" className="section-title">My portfolio</h2>
-              <PortfolioForm profile={cook} />
+          </>
+        ) : (
+          <>
+            <section id="roster" className="grid scroll-mt-6 gap-4" aria-labelledby="cook-roster">
+              <h2 id="cook-roster" className="section-title">Brooklyn cook roster</h2>
+              <ul className="motion-stagger grid gap-4 md:grid-cols-3">
+                {profiles.map((profile) => (
+                  <li key={profile.id}>
+                    <Link href={`/crew/${profile.id}`} aria-label={`View ${profile.name}’s portfolio`}
+                      className="motion-lift group grid min-h-full content-start gap-3 rounded-xl bg-background p-5">
+                      <CookIdentity profile={profile} />
+                      <p className="text-sm text-muted-foreground">{profile.specialties.join(" · ")}</p>
+                      <span className="inline-flex items-center gap-2 text-sm font-medium text-primary-hover">
+                        View portfolio <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
-          </div>
-        </>
-      ) : (
-        <>
-          <section id="roster" className="grid scroll-mt-6 gap-4" aria-labelledby="cook-roster">
-            <h2 id="cook-roster" className="section-title">Brooklyn cook roster</h2>
-            <ul className="motion-stagger grid gap-4 md:grid-cols-3">
-              {profiles.map((profile) => (
-                <li key={profile.id} className="motion-lift panel grid content-start gap-3">
-                  <CookIdentity profile={profile} />
-                  <p className="text-xs font-medium text-muted-foreground">{profile.specialties.join(" · ")}</p>
-                  <p className="text-sm leading-relaxed wrap-break-word text-muted-foreground">{profile.bio}</p>
-                  <Link href={`/crew/${profile.id}`} className="demo-link justify-self-start">View {profile.name}’s portfolio</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
-            <section className="panel grid gap-4" aria-labelledby="post-shift">
-              <h2 id="post-shift" className="section-title">Post a shift</h2>
-              <p className="text-sm text-muted-foreground">Posting as {crewActors.chef} · {crewActors.kitchen}, Brooklyn</p>
-              <ShiftForm />
-            </section>
-            <section id="crew-activity" className="grid scroll-mt-6 gap-4" aria-labelledby="crew-shifts">
-              <h2 id="crew-shifts" className="section-title">Shifts and bookings</h2>
-              {shifts.toReversed().map((shift) => {
-                const applicants = responses.filter((response) => response.shiftId === shift.id);
-                const canOffer = !applicants.some((response) => response.status === "invited" || response.status === "booked");
-                return (
-                  <ShiftCard key={shift.id} shift={shift}>
-                    <p className="text-xs font-medium text-muted-foreground">{shift.visibility === "direct" ? "Private booking" : "Open posting"}</p>
-                    {applicants.length ? (
-                      <ul className="grid gap-2">
-                        {applicants.map((response) => <Application key={response.id} response={response} canOffer={canOffer} profile={profiles.find((profile) => profile.id === response.cookId)} />)}
-                      </ul>
-                    ) : <p className="text-sm text-muted-foreground">No applications yet.</p>}
-                  </ShiftCard>
-                );
-              })}
-            </section>
-          </div>
-        </>
-      )}
+            <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+              <section id="post-shift" className="grid scroll-mt-6 gap-4" aria-labelledby="post-shift-title">
+                <h2 id="post-shift-title" className="section-title">Post a shift</h2>
+                <p className="text-sm text-muted-foreground">Posting as {crewActors.chef} · {crewActors.kitchen}, Brooklyn</p>
+                <ShiftForm />
+              </section>
+              <section id="crew-activity" className="grid scroll-mt-6 gap-4" aria-labelledby="crew-shifts">
+                <h2 id="crew-shifts" className="section-title">Shifts and bookings</h2>
+                {shifts.toReversed().map((shift) => {
+                  const applicants = responses.filter((response) => response.shiftId === shift.id);
+                  const canOffer = !applicants.some((response) => response.status === "invited" || response.status === "booked");
+                  return (
+                    <ShiftCard key={shift.id} shift={shift}>
+                      <p className="text-xs font-medium text-muted-foreground">{shift.visibility === "direct" ? "Private booking" : "Open posting"}</p>
+                      {applicants.length ? (
+                        <ul className="grid gap-2">
+                          {applicants.map((response) => <Application key={response.id} response={response} canOffer={canOffer} profile={profiles.find((profile) => profile.id === response.cookId)} />)}
+                        </ul>
+                      ) : <p className="text-sm text-muted-foreground">No applications yet.</p>}
+                    </ShiftCard>
+                  );
+                })}
+              </section>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

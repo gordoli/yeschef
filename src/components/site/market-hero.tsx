@@ -2,10 +2,17 @@
 
 import { ArrowDown } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import { directionsId } from "@/lib/site";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 
-export function AboutHero() {
+export function MarketHero({ title, summary, photo, direction, actions, scroll }: {
+  title: readonly [string, string];
+  summary: string;
+  photo: string;
+  direction?: "crew" | "spaces";
+  actions?: ReactNode;
+  scroll?: { href: string; label: string };
+}) {
+  const headingId = useId();
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -44,20 +51,22 @@ export function AboutHero() {
   }, []);
 
   return (
-    <section className="market-hero" ref={heroRef} aria-labelledby="about-title">
+    <section className={direction ? `market-hero market-hero--direction market-hero--${direction}` : "market-hero"} ref={heroRef} aria-labelledby={headingId}>
       <div className="market-hero-backdrop" aria-hidden="true">
-        <Image src="/photos/kitchen-after-hours.webp" alt="" fill preload sizes="100vw" className="market-hero-image" />
+        <Image src={photo} alt="" fill preload sizes="100vw" className="market-hero-image" />
       </div>
       <div className="hero-center">
-        <h1 id="about-title" className="hero-title" aria-label="Yes Chef">
-          <span className="hero-title-word" aria-hidden="true"><span>YES</span></span>
-          <span className="hero-title-word" aria-hidden="true"><span>CHEF</span></span>
+        <h1 id={headingId} className="hero-title" aria-label={title.join(" ")}>
+          {title.map((line) => <span key={line} className="hero-title-word" aria-hidden="true"><span>{line}</span></span>)}
         </h1>
-        <p className="hero-tagline">Good food takes good company.</p>
+        <p className="hero-tagline">{summary}</p>
+        {actions && <div className="hero-actions flex flex-wrap justify-center gap-3">{actions}</div>}
       </div>
-      <a href={`#${directionsId}`} className="hero-scroll glass-orb absolute bottom-8 grid size-12 place-items-center sm:bottom-10" aria-label="Scroll to About">
-        <ArrowDown aria-hidden="true" className="size-icon-lg" />
-      </a>
+      {scroll && (
+        <a href={scroll.href} className="hero-scroll glass-orb absolute bottom-8 grid size-12 place-items-center sm:bottom-10" aria-label={scroll.label}>
+          <ArrowDown aria-hidden="true" className="size-icon-lg" />
+        </a>
+      )}
     </section>
   );
 }
