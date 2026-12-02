@@ -21,34 +21,8 @@
       opacity var(--motion-interaction) ease-out;
   }
 
-  .motion-lift {
-    transition: translate var(--motion-editorial-photo-duration) var(--motion-enter-ease);
-  }
-
-  .motion-photo {
-    transition: scale var(--motion-enter-duration) var(--motion-enter-ease);
-  }
-
   .hero-actions {
     animation: rise-in var(--hero-controls-duration) var(--hero-arrive-ease) var(--hero-arrow-arrive-delay) backwards;
-  }
-
-  .motion-lift:is(:focus-visible, :focus-within) {
-    translate: 0 var(--motion-card-lift);
-  }
-
-  .motion-lift:is(:focus-visible, :focus-within) .motion-photo {
-    scale: var(--motion-photo-scale);
-  }
-
-  @media (hover: hover) {
-    .motion-lift:hover {
-      translate: 0 var(--motion-card-lift);
-    }
-
-    .motion-lift:hover .motion-photo {
-      scale: var(--motion-photo-scale);
-    }
   }
 }
 

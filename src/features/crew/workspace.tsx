@@ -1,25 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import type { CookProfile, CrewResponse, CrewShift } from "@mocks/types";
 import { MarketHero } from "@/components/site/market-hero";
 import { Button } from "@/components/ui/button";
+import { ActionDialog } from "@/features/shared/action-dialog";
+import { BrowseCard, BrowseFeature, BrowseIntro } from "@/features/shared/browse";
 import { displayDate, money, timeRange } from "@/features/shared/format";
 import { Feedback, Field, Status, useDemoAction, WorkspaceViews } from "@/features/shared/workspace";
-import { crewActors } from "./catalog";
+import { cookWorkPhoto, crewActors } from "./catalog";
 import { answerBooking, applyForShift, crewStatuses, isShiftBooked, offerBooking, useCrew } from "./data";
-import { CookIdentity, PortfolioForm } from "./portfolio";
+import { PortfolioAction } from "./portfolio";
 import { ShiftForm } from "./shift-form";
 
 const chefHref = "/crew";
 const sousHref = "/crew?view=sous";
+const prepPhoto = { src: "/photos/before-service.webp", alt: "Two cooks talking through prep before dinner service" };
+
+function PostShiftAction({ className }: { className: string }) {
+  return (
+    <ActionDialog title="Post a shift" description={`Posting as ${crewActors.chef} at ${crewActors.kitchen}, Brooklyn.`}
+      trigger={<button type="button" className={className}>Post a shift</button>}>
+      <ShiftForm />
+    </ActionDialog>
+  );
+}
 
 function ShiftCard({ shift, children }: { shift: CrewShift; children: ReactNode }) {
   return (
-    <article className="panel grid gap-3">
+    <article className="grid content-start gap-3 rounded-xl bg-background p-5 sm:p-6">
       <div className="flex flex-wrap justify-between gap-2">
         <h3 className="text-lg font-semibold wrap-break-word tracking-heading">{shift.title}</h3>
         <span className="text-sm font-semibold">{money(shift.payCents)} total</span>
@@ -34,7 +46,7 @@ function ShiftCard({ shift, children }: { shift: CrewShift; children: ReactNode 
 function Application({ response, profile, canOffer }: { response: CrewResponse; profile: CookProfile | undefined; canOffer: boolean }) {
   const { run, pending, message } = useDemoAction();
   return (
-    <li className="grid gap-2 rounded-lg bg-background p-3">
+    <li className="grid gap-2 rounded-lg bg-card p-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         {profile && <Link className="demo-link" href={`/crew/${profile.id}`}>{profile.name}</Link>}
         <Status>{crewStatuses[response.status]}</Status>
@@ -100,70 +112,70 @@ export function CrewWorkspace({ sous, cookId }: { sous: boolean; cookId: string 
           <a className="hero-cta" href={sous ? "#open-shifts" : "#roster"}>
             {sous ? "See open shifts" : "Browse cooks"} <ArrowDown aria-hidden="true" className="size-icon-md" />
           </a>
-          <a className="hero-cta hero-cta--secondary" href={sous ? "#my-portfolio" : "#post-shift"}>
-            {sous ? "Edit portfolio" : "Post a shift"}
-          </a>
+          {sous && cook ? (
+            <PortfolioAction key={cookId} profile={cook} className="hero-cta hero-cta--secondary" />
+          ) : (
+            <PostShiftAction className="hero-cta hero-cta--secondary" />
+          )}
         </>} />
-      <div className="site-width grid gap-8 py-8 sm:gap-12 sm:py-12">
+      <div className="site-width grid max-w-editorial-content gap-12 py-8 sm:gap-16 sm:py-12">
         <WorkspaceViews views={views} active={sous ? sousView : chefView} />
         {sous && cook ? (
           <>
-            <div className="max-w-xs">
-              <Field label="Demo cook">
-                <select value={cookId} className="demo-control" onChange={(event) => router.replace(`${sousHref}&cook=${event.target.value}`, { scroll: false })}>
-                  {profiles.map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
-                </select>
-              </Field>
-            </div>
-            <div key={cookId} className="motion-enter grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
-              <div className="grid gap-8">
-                <section id="crew-activity" className="grid scroll-mt-6 gap-4" aria-labelledby="crew-activity-title">
-                  <h2 id="crew-activity-title" className="section-title">Applications and offers</h2>
-                  {myResponses.length === 0 && <p className="text-sm text-muted-foreground">Your applications and booking offers will show up here.</p>}
+            <section id="open-shifts" className="grid scroll-mt-6 gap-6" aria-labelledby="open-shifts-title">
+              <BrowseIntro id="open-shifts-title" title="Find a shift." description="See the hours, pay, and station before you apply." />
+              <div className="mx-auto w-full max-w-xs">
+                <Field label="Demo cook">
+                  <select value={cookId} className="demo-control" onChange={(event) => router.replace(`${sousHref}&cook=${event.target.value}#open-shifts`, { scroll: false })}>
+                    {profiles.map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
+                  </select>
+                </Field>
+              </div>
+              {openShifts.length ? (
+                <div key={cookId} className="motion-enter grid gap-4 md:grid-cols-2">
+                  {openShifts.map((shift) => <SousShift key={shift.id} shift={shift} cookId={cookId} />)}
+                </div>
+              ) : <p className="text-center text-sm text-muted-foreground">You’re caught up on open shifts.</p>}
+            </section>
+            <BrowseFeature id="my-portfolio" title="Show how you cook." photo={cookWorkPhoto(cookId)}
+              description="Add your specialties and a few examples of your work so chefs know what you bring to a shift.">
+              <PortfolioAction key={cookId} profile={cook} className="editorial-cta" />
+              <Link href={`/crew/${cookId}`} className="demo-link text-sm">View portfolio</Link>
+            </BrowseFeature>
+            <section id="crew-activity" className="grid scroll-mt-6 gap-4" aria-labelledby="crew-activity-title">
+              <h2 id="crew-activity-title" className="section-title">Applications and offers</h2>
+              {myResponses.length ? (
+                <div className="grid gap-4 md:grid-cols-2">
                   {myResponses.map((response) => {
                     const shift = shifts.find((item) => item.id === response.shiftId);
                     return shift && <SousShift key={response.id} shift={shift} response={response} cookId={cookId} />;
                   })}
-                </section>
-                <section id="open-shifts" className="grid scroll-mt-6 gap-4" aria-labelledby="open-shifts-title">
-                  <h2 id="open-shifts-title" className="section-title">Open shifts at {crewActors.kitchen}</h2>
-                  {openShifts.length === 0 && <p className="text-sm text-muted-foreground">You’re caught up on open shifts.</p>}
-                  {openShifts.map((shift) => <SousShift key={shift.id} shift={shift} cookId={cookId} />)}
-                </section>
-              </div>
-              <section id="my-portfolio" className="grid scroll-mt-6 gap-4" aria-labelledby="portfolio-title">
-                <h2 id="portfolio-title" className="section-title">My portfolio</h2>
-                <PortfolioForm profile={cook} />
-              </section>
-            </div>
+                </div>
+              ) : <p className="text-sm text-muted-foreground">Your applications and booking offers will show up here.</p>}
+            </section>
           </>
         ) : (
           <>
-            <section id="roster" className="grid scroll-mt-6 gap-4" aria-labelledby="cook-roster">
-              <h2 id="cook-roster" className="section-title">Brooklyn cook roster</h2>
-              <ul className="motion-stagger grid gap-4 md:grid-cols-3">
+            <section id="roster" className="grid scroll-mt-6 gap-8" aria-labelledby="cook-roster">
+              <BrowseIntro id="cook-roster" title="Meet the cooks." description="Browse Brooklyn cooks and see what they bring to the kitchen." />
+              <ul className="motion-stagger grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                 {profiles.map((profile) => (
-                  <li key={profile.id}>
-                    <Link href={`/crew/${profile.id}`} aria-label={`View ${profile.name}’s portfolio`}
-                      className="motion-lift group grid min-h-full content-start gap-3 rounded-xl bg-background p-5">
-                      <CookIdentity profile={profile} />
+                  <li key={profile.id} className="min-w-0">
+                    <BrowseCard href={`/crew/${profile.id}`} photo={cookWorkPhoto(profile.id)} title={profile.name} location={profile.neighborhood}>
                       <p className="text-sm text-muted-foreground">{profile.specialties.join(" · ")}</p>
-                      <span className="inline-flex items-center gap-2 text-sm font-medium text-primary-hover">
-                        View portfolio <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
-                      </span>
-                    </Link>
+                    </BrowseCard>
                   </li>
                 ))}
               </ul>
             </section>
-            <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
-              <section id="post-shift" className="grid scroll-mt-6 gap-4" aria-labelledby="post-shift-title">
-                <h2 id="post-shift-title" className="section-title">Post a shift</h2>
-                <p className="text-sm text-muted-foreground">Posting as {crewActors.chef} · {crewActors.kitchen}, Brooklyn</p>
-                <ShiftForm />
-              </section>
-              <section id="crew-activity" className="grid scroll-mt-6 gap-4" aria-labelledby="crew-shifts">
-                <h2 id="crew-shifts" className="section-title">Shifts and bookings</h2>
+            <BrowseFeature id="post-shift" title="Put out a call." photo={prepPhoto}
+              description="Share the date, pay, and what’s on the prep list. Cooks can see the terms before they apply.">
+              <PostShiftAction className="editorial-cta" />
+              <a className="demo-link text-sm" href="#crew-activity">See shift activity</a>
+            </BrowseFeature>
+            <section id="crew-activity" className="grid scroll-mt-6 gap-4" aria-labelledby="crew-shifts">
+              <h2 id="crew-shifts" className="section-title">Shifts and bookings</h2>
+              <div className="grid gap-4 md:grid-cols-2">
                 {shifts.toReversed().map((shift) => {
                   const applicants = responses.filter((response) => response.shiftId === shift.id);
                   const canOffer = !applicants.some((response) => response.status === "invited" || response.status === "booked");
@@ -178,8 +190,8 @@ export function CrewWorkspace({ sous, cookId }: { sous: boolean; cookId: string 
                     </ShiftCard>
                   );
                 })}
-              </section>
-            </div>
+              </div>
+            </section>
           </>
         )}
       </div>

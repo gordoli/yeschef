@@ -104,6 +104,8 @@
   --tracking-card-heading: -0.04em;
   --radius-dialog: 2rem;
   --radius-editorial-action: 0.25rem;
+  --spacing-action-dialog: 34rem;
+  --spacing-action-dialog-height: calc(100dvh - var(--spacing) * 12);
   --spacing-editorial-title: 52rem;
   --spacing-editorial-content: 68rem;
   --aspect-feature: 8 / 5;
@@ -212,8 +214,6 @@
   --motion-enter-duration: 360ms;
   --motion-enter-ease: cubic-bezier(.22, 1, .36, 1);
   --motion-stagger: 55ms;
-  --motion-card-lift: calc(-1 * var(--spacing));
-  --motion-photo-scale: 1.035;
   --motion-status-scale: 0.94;
   --hero-arrive-duration: 900ms;
   --hero-arrive-ease: cubic-bezier(.2, .7, .22, 1);

@@ -11,7 +11,7 @@ export function DemoGuide() {
         <article className="panel grid content-start gap-3">
           <h3 className="text-lg font-semibold tracking-heading">Crew · Book a sous chef</h3>
           <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-            <li>In Chef view, post a shift at Common Table with the date, hours, pay, and station. Saturday dinner service is already posted if you want to start there.</li>
+            <li>In Chef view, select Post a shift and enter the date, hours, pay, and station at Common Table. Saturday dinner service is already posted if you want to start there.</li>
             <li>Open Sous view as Maya Torres and apply for the shift.</li>
             <li>Back in Chef view, open Shifts and bookings and offer Maya the booking.</li>
             <li>Return to Sous view and accept. Both views show <strong>Booked</strong> with the same date, hours, and pay.</li>
@@ -26,7 +26,7 @@ export function DemoGuide() {
           <h3 className="text-lg font-semibold tracking-heading">Spaces · Book a prep kitchen</h3>
           <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
             <li>In Cook view, browse venue types and open Daybreak Kitchen.</li>
-            <li>Pick a four-hour morning opening. Enter a title, headcount, and a short plan. Review the $180 total and send the request.</li>
+            <li>Select Request an opening and choose a four-hour morning slot. Enter a title, headcount, and a short plan. Review the $180 total and send the request.</li>
             <li>In Venue view, review the terms and confirm the request.</li>
             <li>Return to My requests. Both views show <strong>Confirmed</strong> with the same time and price.</li>
           </ol>

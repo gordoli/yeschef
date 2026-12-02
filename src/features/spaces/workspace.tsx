@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
 import { useState } from "react";
 import type { SpaceBooking, SpaceKind } from "@mocks/types";
 import { MarketHero } from "@/components/site/market-hero";
 import { Button } from "@/components/ui/button";
+import { BrowseCard, BrowseFeature, BrowseIntro } from "@/features/shared/browse";
 import { displayDate, money, timeRange } from "@/features/shared/format";
 import { Feedback, Status, useDemoAction, WorkspaceViews } from "@/features/shared/workspace";
 import { findVenue, openings, spaceActors, venues } from "./catalog";
@@ -24,7 +24,7 @@ function RequestCard({ booking, host }: { booking: SpaceBooking; host: boolean }
   if (!opening || !venue) return null;
 
   return (
-    <article className="panel grid content-start gap-3">
+    <article className="grid content-start gap-3 rounded-xl bg-background p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="text-lg font-semibold wrap-break-word tracking-heading">{booking.title}</h3>
         <Status>{spaceStatuses[booking.status]}</Status>
@@ -70,44 +70,47 @@ export function SpacesWorkspace({ host }: { host: boolean }) {
             <a className="hero-cta hero-cta--secondary" href="#space-requests">My requests</a>
           )}
         </>} />
-      <div className="site-width grid gap-8 py-8 sm:gap-12 sm:py-12">
+      <div className="site-width grid max-w-editorial-content gap-12 py-8 sm:gap-16 sm:py-12">
         <WorkspaceViews views={views} active={host ? hostHref : cookHref} />
         {!host && (
-          <section id="browse-venues" className="grid scroll-mt-6 gap-4" aria-labelledby="browse-venues-title">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 id="browse-venues-title" className="section-title">Brooklyn venues</h2>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Venue type">
+          <>
+            <section id="browse-venues" className="grid scroll-mt-6 gap-6" aria-labelledby="browse-venues-title">
+              <BrowseIntro id="browse-venues-title" title="Find your spot." description="Kitchens, counters, and dining rooms around Brooklyn." />
+              <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Venue type">
                 {categories.map((item) => (
-                  <button key={item} type="button" aria-pressed={category === item} className="editorial-tab min-h-11 px-2 text-sm font-medium" onClick={() => setCategory(item)}>{item}</button>
+                  <button key={item} type="button" aria-pressed={category === item}
+                    className="venue-filter min-h-11 rounded-full border border-border px-4 text-sm font-medium" onClick={() => setCategory(item)}>{item}</button>
                 ))}
               </div>
-            </div>
-            <ul key={category} className="motion-stagger grid gap-5 md:grid-cols-3">
-              {visibleVenues.map((venue) => {
-                const available = openings.filter((opening) => opening.venueId === venue.id && isOpeningAvailable(bookings, opening.id)).length;
-                return (
-                  <li key={venue.id} className="min-w-0">
-                    <Link href={`/spaces/${venue.id}`} className="motion-lift group grid gap-3 rounded-xl">
-                      <div className="relative aspect-feature overflow-hidden rounded-xl bg-muted">
-                        <Image src={venue.photo.src} alt={venue.photo.alt} fill sizes="(min-width: 48rem) 25rem, 100vw" className="motion-photo object-cover" />
-                      </div>
-                      <div className="grid gap-1 pb-2">
-                        <p className="text-xs font-medium text-primary-hover">{venue.kind} · {venue.neighborhood}</p>
-                        <h3 className="text-lg font-semibold tracking-heading group-hover:text-primary-hover">{venue.name}</h3>
-                        <p className="text-sm text-muted-foreground">{money(venue.hourlyCents)}/hr · {available} {available === 1 ? "opening" : "openings"}</p>
-                      </div>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+              <ul key={category} className="motion-stagger grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleVenues.map((venue) => {
+                  const available = openings.filter((opening) => opening.venueId === venue.id && isOpeningAvailable(bookings, opening.id)).length;
+                  return (
+                    <li key={venue.id} className="min-w-0">
+                      <BrowseCard href={`/spaces/${venue.id}`} photo={venue.photo} title={venue.name} location={`${venue.kind} · ${venue.neighborhood}`}>
+                        <p className="text-sm text-muted-foreground">
+                          <strong className="font-semibold text-foreground">{money(venue.hourlyCents)}/hr</strong>
+                          {" · "}{available ? `${available} ${available === 1 ? "opening" : "openings"}` : "Fully booked"}
+                        </p>
+                      </BrowseCard>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+            <BrowseFeature id="host-a-cook" title="Have a kitchen to share?"
+              photo={{ src: "/photos/pop-up-prep.webp", alt: "Fresh dumplings lined up on a prep tray" }}
+              description="A free prep block or a quiet night can be someone’s next pop-up. See how a venue reviews a request.">
+              <Link href={`${hostHref}#space-requests`} className="editorial-cta">Open venue view</Link>
+            </BrowseFeature>
+          </>
         )}
         <section id="space-requests" className="grid scroll-mt-6 gap-4" aria-labelledby="space-requests-heading">
-          <div>
-            <h2 id="space-requests-heading" className="section-title">{host ? "Booking requests" : "My requests"}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{host ? `Reviewing as the ${spaceActors.host.toLowerCase()}.` : `Requesting as ${spaceActors.cook}.`}</p>
-          </div>
+          {host ? (
+            <BrowseIntro id="space-requests-heading" title="Booking requests." description="Review plans from cooks and confirm the openings that fit." />
+          ) : (
+            <h2 id="space-requests-heading" className="section-title">My requests</h2>
+          )}
           {bookings.length ? (
             <div key={host ? "venue" : "cook"} className="motion-enter grid gap-4 md:grid-cols-2">
               {bookings.toReversed().map((booking) => <RequestCard key={booking.id} booking={booking} host={host} />)}

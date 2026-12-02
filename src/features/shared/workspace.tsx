@@ -10,7 +10,7 @@ export function WorkspaceViews({ views, active }: {
   active: string;
 }) {
   return (
-    <nav id="demo-workspace" aria-label="Demo views" className="flex scroll-mt-6 flex-wrap items-center gap-x-5 gap-y-1">
+    <nav id="demo-workspace" aria-label="Demo views" className="flex scroll-mt-6 flex-wrap items-center justify-center gap-x-5 gap-y-1">
       <span className="text-xs font-medium text-muted-foreground">Browser demo</span>
       {views.map((view) => (
         <Link key={view.href} href={`${view.href}#demo-workspace`} aria-current={active === view.href ? "page" : undefined}

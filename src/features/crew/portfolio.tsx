@@ -2,39 +2,30 @@
 
 import Link from "next/link";
 import type { CookProfile } from "@mocks/types";
+import { EditorialPhoto } from "@/components/site/editorial-photo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ActionDialog } from "@/features/shared/action-dialog";
 import { readField } from "@/features/shared/format";
 import { Feedback, Field, useDemoAction } from "@/features/shared/workspace";
+import { cookWorkPhoto, crewActors } from "./catalog";
 import { savePortfolio, useCrew } from "./data";
 import { ShiftForm } from "./shift-form";
-
-export function CookIdentity({ profile }: { profile: CookProfile }) {
-  const initials = profile.name.split(" ").map((name) => name[0]).join("");
-  return (
-    <div className="flex items-center gap-3">
-      <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-primary-hover">{initials}</span>
-      <div>
-        <h3 className="text-lg leading-tight font-semibold tracking-heading">{profile.name}</h3>
-        <p className="mt-1 text-xs text-muted-foreground">{profile.neighborhood}</p>
-      </div>
-    </div>
-  );
-}
 
 export function CookPortfolio({ initialProfile }: { initialProfile: CookProfile }) {
   const { profiles } = useCrew();
   const profile = profiles.find((item) => item.id === initialProfile.id) ?? initialProfile;
   return (
-    <div className="grid gap-6 py-8 sm:py-12">
+    <div className="mx-auto grid max-w-editorial-content gap-6 py-8 sm:py-12">
       <Link href="/crew#roster" className="demo-link justify-self-start">← Cook roster</Link>
-      <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-10">
+      <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
         <article className="motion-enter grid gap-5">
           <p className="text-xs font-semibold text-primary-hover">Crew · Demo portfolio</p>
           <header>
             <h1 className="page-title">{profile.name}</h1>
             <p className="mt-2 text-sm text-muted-foreground">{profile.neighborhood}, Brooklyn</p>
           </header>
+          <EditorialPhoto photo={cookWorkPhoto(profile.id)} preload />
           <p className="max-w-prose leading-relaxed text-muted-foreground">{profile.bio}</p>
           <p className="text-sm font-medium">{profile.specialties.join(" · ")}</p>
           <section aria-labelledby="cook-work">
@@ -48,18 +39,30 @@ export function CookPortfolio({ initialProfile }: { initialProfile: CookProfile 
             <p className="text-sm text-muted-foreground">{profile.availability}</p>
           </section>
         </article>
-        <section className="panel grid gap-4" aria-labelledby="request-a-booking">
-          <h2 id="request-a-booking" className="section-title">Request a booking</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">Send {profile.name.split(" ")[0]} a private shift offer as Alex at Common Table.</p>
-          <ShiftForm cookId={profile.id} />
-          <Link className="demo-link justify-self-start" href={`/crew?view=sous&cook=${profile.id}#crew-activity`}>Open {profile.name.split(" ")[0]}’s sous view</Link>
-        </section>
+        <aside className="panel grid justify-items-start gap-4" aria-labelledby="book-this-cook">
+          <h2 id="book-this-cook" className="section-title">Book {profile.name.split(" ")[0]}</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">Send a private offer with the hours, pay, and work involved.</p>
+          <ActionDialog title="Request a booking" description={`Sending as ${crewActors.chef} at ${crewActors.kitchen}.`}
+            trigger={<button type="button" className="editorial-cta">Request a booking</button>}>
+            <ShiftForm cookId={profile.id} />
+            <Link className="demo-link mt-3 text-sm" href={`/crew?view=sous&cook=${profile.id}#crew-activity`}>Open {profile.name.split(" ")[0]}’s sous view</Link>
+          </ActionDialog>
+        </aside>
       </div>
     </div>
   );
 }
 
-export function PortfolioForm({ profile }: { profile: CookProfile }) {
+export function PortfolioAction({ profile, className }: { profile: CookProfile; className: string }) {
+  return (
+    <ActionDialog title="Edit portfolio" description={`Editing ${profile.name}’s demo profile.`}
+      trigger={<button type="button" className={className}>Edit portfolio</button>}>
+      <PortfolioForm profile={profile} />
+    </ActionDialog>
+  );
+}
+
+function PortfolioForm({ profile }: { profile: CookProfile }) {
   const { run, pending, message } = useDemoAction();
   return (
     <form className="grid gap-4" onSubmit={(event) => {

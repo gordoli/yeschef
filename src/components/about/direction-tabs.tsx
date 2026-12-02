@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Tabs } from "radix-ui";
 
-type Photo = { src: string; alt: string };
+import { EditorialPhoto } from "@/components/site/editorial-photo";
 
 const directions = [
   {
@@ -67,14 +66,6 @@ const directions = [
     ],
   },
 ] as const;
-
-function EditorialPhoto({ photo, aspect }: { photo: Photo; aspect: "aspect-feature" | "aspect-video" }) {
-  return (
-    <div className={`editorial-photo relative overflow-hidden bg-muted ${aspect}`}>
-      <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 64rem) 34rem, (min-width: 48rem) 50vw, 100vw" className="object-cover" />
-    </div>
-  );
-}
 
 export function DirectionTabs() {
   return (

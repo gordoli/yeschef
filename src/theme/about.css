@@ -54,12 +54,14 @@ body:has(.hero-page) footer {
   color: var(--editorial-copy);
 }
 
-.editorial-action {
+.editorial-action,
+.editorial-cta {
   background: var(--editorial-ink);
   color: var(--snow);
 }
 
-.editorial-action:hover {
+.editorial-action:hover,
+.editorial-cta:hover {
   background: var(--editorial-copy);
 }
 
