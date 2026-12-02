@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "react-day-picker/style.css";
 @import "../theme/marketplace.css";
-@import "../theme/browse.css";
+@import "../theme/about.css";
+@import "../theme/motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -37,14 +37,6 @@
     @apply rounded-xl border border-border bg-card p-5 sm:p-6;
   }
 
-  .control {
-    @apply h-11 w-full min-w-0 rounded-full border border-input bg-card px-4 text-base md:text-sm;
-  }
-
-  .checker {
-    background: conic-gradient(var(--primary) 25%, transparent 0 50%, var(--primary) 0 75%, transparent 0) 0 0 / calc(2 * var(--checker-size)) calc(2 * var(--checker-size));
-  }
-
   .nav-link[aria-current="page"] {
     color: var(--primary-hover);
   }
@@ -55,8 +47,6 @@
     inset: auto 0 calc(-1 * var(--hairline));
     border-bottom: var(--focus-width) solid var(--primary);
   }
-
-  input[type="date"]::-webkit-date-and-time-value { text-align: left; }
 }
 
 @media (width < theme(--breakpoint-sm)) {
@@ -71,50 +61,56 @@
 }
 
 @layer components {
-  .prd-content {
-    @apply grid min-w-0 gap-4 text-sm leading-relaxed text-muted-foreground;
+  .site-nav-grid {
+    @apply grid min-h-header-nav grid-cols-(--grid-header-mobile) items-center gap-x-3 py-1 sm:grid-cols-(--grid-header) sm:py-0;
   }
 
-  .prd-content > :not(.prd-table) {
-    min-width: 0;
+  .site-main-nav {
+    @apply col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1;
   }
 
-  .prd-content h1, .prd-content h2, .prd-content h3 {
-    @apply font-semibold tracking-tight text-foreground;
+  .direction-switch {
+    position: relative;
+    isolation: isolate;
+    background: var(--muted);
   }
 
-  .prd-content h1 { @apply text-3xl sm:text-5xl; }
-  .prd-content h2 { @apply mt-4 text-2xl; }
-  .prd-content h3 { @apply mt-2 text-lg; }
-
-  .prd-content a {
-    @apply break-words text-primary-hover underline underline-offset-3;
+  .direction-switch::before {
+    position: absolute;
+    z-index: -1;
+    inset: var(--spacing) auto var(--spacing) var(--spacing);
+    width: calc((100% - var(--spacing) * 2) / 2);
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    opacity: 0;
+    content: "";
   }
 
-  .prd-content ul, .prd-content ol {
-    padding-inline-start: var(--prd-list-indent);
+  .direction-switch:has(.direction-link[aria-current="page"])::before {
+    opacity: 1;
   }
 
-  .prd-content ul { list-style-type: disc; }
-  .prd-content ol { list-style-type: decimal; }
-  .prd-content li + li { margin-block-start: var(--prd-list-gap); }
-
-  .prd-content pre, .prd-table {
-    @apply max-w-full overflow-x-auto rounded-lg border border-border;
+  .direction-switch:has(.direction-link:last-child[aria-current="page"])::before {
+    translate: 100% 0;
   }
 
-  .prd-content pre {
-    @apply bg-muted p-4;
+  .direction-link:hover:not([aria-current="page"]) {
+    background: var(--card);
   }
 
-  .prd-table table {
-    @apply w-full min-w-prd-table border-collapse;
+  .direction-link[aria-current="page"] {
+    color: var(--primary-foreground);
   }
 
-  .prd-table th, .prd-table td {
-    @apply border-b border-border p-3 text-left align-top;
+  .demo-link {
+    @apply inline-flex min-h-11 items-center font-medium text-primary-hover underline decoration-transparent underline-offset-4 hover:decoration-current;
   }
 
-  .prd-table th { @apply bg-muted font-semibold text-foreground; }
-  .prd-table tr:last-child td { border-bottom: 0; }
+  .demo-control {
+    @apply min-h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 py-2 text-base font-normal text-foreground md:text-sm;
+  }
+
+  select.demo-control {
+    border-radius: var(--radius-pill);
+  }
 }

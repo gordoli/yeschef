@@ -1,90 +1,76 @@
-export type DemoRole = "maker" | "host";
-export type Actor = { id: string; name: string };
-export type Organization = { id: string; name: string; kind: DemoRole };
-export type Membership = { actorId: string; organizationId: string; role: DemoRole };
+export type CookProfile = {
+  id: string;
+  name: string;
+  neighborhood: string;
+  specialties: string[];
+  bio: string;
+  projects: string[];
+  availability: string;
+};
 
-export type VenueType = "cafe" | "restaurant" | "bakery";
-export type Neighborhood = "fort-greene" | "clinton-hill";
-export type FoodType = "baked-goods" | "bread-and-pizza" | "savory-food";
-export type Format = "placement" | "popup" | "prep";
+export type ShiftDraft = {
+  title: string;
+  date: string;
+  start: string;
+  end: string;
+  payCents: number;
+  details: string;
+};
+
+export type CrewShift = ShiftDraft & {
+  id: string;
+  visibility: "open" | "direct";
+};
+
+export type CrewResponseStatus = "applied" | "invited" | "booked" | "declined" | "closed";
+
+export type CrewResponse = {
+  id: string;
+  shiftId: string;
+  cookId: string;
+  status: CrewResponseStatus;
+};
+
+export type CrewDemo = {
+  profiles: CookProfile[];
+  shifts: CrewShift[];
+  responses: CrewResponse[];
+};
+
+export type SpaceKind = "Prep kitchen" | "Restaurant" | "Café";
 
 export type Venue = {
   id: string;
-  organizationId: string;
   name: string;
-  type: VenueType;
-  neighborhood: Neighborhood;
-  timeZone: "America/New_York";
-  address: string;
-};
-
-export type Photo = { src: string; alt: string; position?: string };
-export type Resource = { name: string; feeCents: number };
-export type Availability = { id: string; date: string; hours: string; capacity: number };
-
-type ListingBase = {
-  slug: string;
-  venueId: string;
-  title: string;
+  kind: SpaceKind;
+  neighborhood: string;
   description: string;
-  foodTypes: FoodType[];
-  photo: Photo;
-  windows: Availability[];
-  rateCents: number;
-  resources: Resource[];
+  amenities: string[];
+  maxGuests: number;
+  hourlyCents: number;
+  photo: { src: string; alt: string };
 };
 
-export type Placement = ListingBase & { format: "placement"; receiving: string };
-export type PopUp = ListingBase & { format: "popup"; access: string; cleanup: string; crew: Resource };
-export type Prep = ListingBase & { format: "prep"; shiftHours: number };
-export type Listing = Placement | PopUp | Prep;
-
-export type Product = { id: string; makerOrganizationId: string; name: string; allergens: string };
-export type Batch = { id: string; productId: string; quantity: number };
-export type PlacementProposal = { productName: string; quantity: number; source: string; dropOff: string };
-
-export type PlacementRequest = {
+export type VenueOpening = {
   id: string;
-  listingSlug: string;
-  windowId: string;
-  makerOrganizationId: string;
-  proposal: PlacementProposal;
-  estimatedUnitCents: number;
-  createdAt: string;
-  offer?: Offer;
-  acceptedRevision?: number;
-};
-
-export type TermsRevision = {
-  revision: number;
-  productName: string;
-  quantity: number;
-  unitCents: number;
-  totalCents: number;
-  date: string;
-  dropOff: string;
-  displayHours: string;
-  payer: string;
-  payee: string;
-  payment: string;
-  handoff: string;
-};
-
-export type Offer = { sentAt: string; terms: TermsRevision };
-export type RequestStatus = "requested" | "offered" | "accepted";
-export type Eligibility = { organizationId: string; status: "pending" | "approved" };
-export type PaymentStatus = "not-due" | "due" | "paid";
-export type Agreement = { id: string; requestId: string; terms: TermsRevision; paymentStatus: PaymentStatus };
-export type Incident = { id: string; agreementId: string; status: "open" | "resolved" };
-
-export type Appearance = {
-  slug: string;
   venueId: string;
-  batchId: string;
   date: string;
-  hours: string;
-  priceCents: number;
-  photo: Photo;
-  description: string;
-  status: "confirmed" | "sold-out";
+  start: string;
+  end: string;
+};
+
+export type BookingStatus = "pending" | "confirmed" | "declined";
+
+export type SpaceBooking = {
+  id: string;
+  openingId: string;
+  title: string;
+  headcount: number;
+  notes: string;
+  totalCents: number;
+  status: BookingStatus;
+};
+
+export type SpacesDemo = {
+  bookings: SpaceBooking[];
 };

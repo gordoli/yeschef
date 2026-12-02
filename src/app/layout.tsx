@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { ChefHat, MapPin } from "lucide-react";
+import { ChefHat } from "lucide-react";
 import "@fontsource/poppins/latin-400.css";
 import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
 import "@fontsource/poppins/latin-900.css";
 import "./globals.css";
-import { Header } from "@/components/marketplace/header";
+import { Header } from "@/components/site/header";
 
 export const metadata: Metadata = {
-  title: { default: "Find a spot | YesChef", template: "%s | YesChef" },
-  description: "Find a counter, kitchen, or dining room for your next food project in Brooklyn.",
+  title: { default: "About | YesChef", template: "%s | YesChef" },
+  description: "YesChef is exploring two ways to work in food: helping chefs find independent cooks and helping cooks find venues.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -25,7 +25,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span className="inline-flex items-center gap-1.5 text-base font-semibold tracking-brand-small text-primary-hover">
               <ChefHat aria-hidden="true" className="size-icon-md" /> YesChef
             </span>
-            <span className="inline-flex items-center gap-1.5"><MapPin aria-hidden="true" className="size-icon-xs" /> Brooklyn, NY · Demo marketplace</span>
           </div>
         </footer>
       </body>

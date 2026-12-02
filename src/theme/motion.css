@@ -1,0 +1,59 @@
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enter,
+  .motion-stagger > li {
+    animation: rise-in var(--motion-enter-duration) var(--motion-enter-ease) backwards;
+  }
+
+  .motion-stagger > li:nth-child(2) {
+    animation-delay: var(--motion-stagger);
+  }
+
+  .motion-stagger > li:nth-child(3) {
+    animation-delay: calc(var(--motion-stagger) * 2);
+  }
+
+  .motion-status {
+    animation: status-in var(--motion-enter-duration) var(--motion-enter-ease);
+  }
+
+  .direction-switch::before {
+    transition: translate var(--motion-enter-duration) var(--motion-enter-ease),
+      opacity var(--motion-interaction) ease-out;
+  }
+
+  .motion-lift {
+    transition: translate var(--motion-editorial-photo-duration) var(--motion-enter-ease);
+  }
+
+  .motion-photo {
+    transition: scale var(--motion-enter-duration) var(--motion-enter-ease);
+  }
+
+  .motion-lift:is(:focus-visible, :focus-within) {
+    translate: 0 var(--motion-card-lift);
+  }
+
+  .motion-lift:is(:focus-visible, :focus-within) .motion-photo {
+    scale: var(--motion-photo-scale);
+  }
+
+  @media (hover: hover) {
+    .motion-lift:hover {
+      translate: 0 var(--motion-card-lift);
+    }
+
+    .motion-lift:hover .motion-photo {
+      scale: var(--motion-photo-scale);
+    }
+  }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(var(--motion-rise)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes status-in {
+  from { scale: var(--motion-status-scale); }
+  to { scale: 1; }
+}
