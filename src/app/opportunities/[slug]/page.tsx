@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { OpportunityActions } from "@/components/marketplace/opportunity-actions";
 import { FormatBadge, MarketplacePhoto } from "@/components/marketplace/opportunity-card";
 import { money, rateUnit } from "@/lib/marketplace/format";
-import { filterQuery, foodTypes, neighborhoods, readFilters } from "@/lib/marketplace/search";
+import { filterQuery, foodTypes, neighborhoods, readFilters, resultsTarget } from "@/lib/marketplace/search";
 import { getOpportunity } from "@/lib/marketplace/store";
 
 export default async function OpportunityPage({ params, searchParams }: PageProps<"/opportunities/[slug]">) {
@@ -19,7 +19,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
 
   return (
     <div className="pt-6 sm:pt-8">
-      <Link href={`/${filterQuery(filters)}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary-hover hover:underline">
+      <Link href={`/${filterQuery(filters)}${resultsTarget}`} className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-primary-hover hover:underline">
         <ArrowLeft size={16} aria-hidden="true" /> Back to spots
       </Link>
       <div className="mt-2 mb-5 grid gap-2.5 sm:mb-7">

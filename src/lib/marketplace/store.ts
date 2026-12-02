@@ -41,7 +41,6 @@ export function findOpportunities(filters: Filters) {
     const { listing, venue } = entry;
     if (
       (filters.venue && venue.type !== filters.venue) ||
-      (filters.food && !listing.foodTypes.includes(filters.food)) ||
       (filters.neighborhood && venue.neighborhood !== filters.neighborhood) ||
       (filters.format && listing.format !== filters.format)
     ) return [];

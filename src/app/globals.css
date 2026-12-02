@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "react-day-picker/style.css";
 @import "../theme/marketplace.css";
+@import "../theme/browse.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -66,12 +68,12 @@
   }
 
   .control {
-    @apply h-11 w-full min-w-0 rounded-md border border-input bg-card px-3 text-base md:text-sm;
+    @apply h-11 w-full min-w-0 rounded-full border border-input bg-card px-4 text-base md:text-sm;
   }
 
   .checker {
     --check: 11px;
-    background: conic-gradient(var(--poppy) 25%, transparent 0 50%, var(--poppy) 0 75%, transparent 0) 0 0 / calc(2 * var(--check)) calc(2 * var(--check));
+    background: conic-gradient(var(--primary) 25%, transparent 0 50%, var(--primary) 0 75%, transparent 0) 0 0 / calc(2 * var(--check)) calc(2 * var(--check));
   }
 
   .nav-link[aria-current="page"] {
@@ -82,7 +84,7 @@
     content: "";
     position: absolute;
     inset: auto 0 -1px;
-    border-bottom: 2px solid var(--poppy);
+    border-bottom: 2px solid var(--primary);
   }
 
   input[type="date"]::-webkit-date-and-time-value { text-align: left; }
@@ -97,4 +99,53 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@layer components {
+  .prd-content {
+    @apply grid min-w-0 gap-4 text-sm leading-relaxed text-muted-foreground;
+  }
+
+  .prd-content > :not(.prd-table) {
+    min-width: 0;
+  }
+
+  .prd-content h1, .prd-content h2, .prd-content h3 {
+    @apply font-semibold tracking-tight text-foreground;
+  }
+
+  .prd-content h1 { @apply text-3xl sm:text-5xl; }
+  .prd-content h2 { @apply mt-4 text-2xl; }
+  .prd-content h3 { @apply mt-2 text-lg; }
+
+  .prd-content a {
+    @apply break-words text-primary-hover underline underline-offset-3;
+  }
+
+  .prd-content ul, .prd-content ol {
+    padding-inline-start: 1.4rem;
+  }
+
+  .prd-content ul { list-style-type: disc; }
+  .prd-content ol { list-style-type: decimal; }
+  .prd-content li + li { margin-block-start: 0.4rem; }
+
+  .prd-content pre, .prd-table {
+    @apply max-w-full overflow-x-auto rounded-lg border border-border;
+  }
+
+  .prd-content pre {
+    @apply bg-muted p-4;
+  }
+
+  .prd-table table {
+    @apply w-full min-w-[36rem] border-collapse;
+  }
+
+  .prd-table th, .prd-table td {
+    @apply border-b border-border p-3 text-left align-top;
+  }
+
+  .prd-table th { @apply bg-muted font-semibold text-foreground; }
+  .prd-table tr:last-child td { border-bottom: 0; }
 }

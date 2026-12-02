@@ -25,7 +25,6 @@ export const formats = {
 
 export type Filters = {
   venue: VenueType | "";
-  food: FoodType | "";
   from: string;
   through: string;
   neighborhood: Neighborhood | "";
@@ -47,7 +46,6 @@ function isoDate(value: Query[string]) {
 export function readFilters(query: Query): Filters {
   return {
     venue: option(venueTypes, query.venue),
-    food: option(foodTypes, query.food),
     from: isoDate(query.from),
     through: isoDate(query.through),
     neighborhood: option(neighborhoods, query.neighborhood),
@@ -63,3 +61,5 @@ export function filterQuery(filters: Filters) {
   const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
   return query.size ? `?${query}` : "";
 }
+
+export const resultsTarget = "#available-spots";

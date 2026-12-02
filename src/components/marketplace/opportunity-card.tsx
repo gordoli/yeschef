@@ -38,7 +38,7 @@ export function OpportunityCard({ opportunity, window, query = "", preload }: {
           <CalendarDays size={14} className="shrink-0" aria-hidden="true" />
           <span><time dateTime={window.date}>{displayDate(window.date)}</time> · {capacityLabel(listing.format, window.capacity)}</span>
         </p>
-        <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
+        <div className="mt-3 flex items-center justify-between gap-2">
           <p className="text-sm"><strong className="font-semibold">{money(listing.rateCents)}</strong> <span className="text-xs text-muted-foreground">{rateUnit[listing.format]}</span></p>
           <span className="grid size-8 shrink-0 place-items-center rounded-full border border-border text-primary-hover transition group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
             <ArrowUpRight size={15} aria-hidden="true" />
