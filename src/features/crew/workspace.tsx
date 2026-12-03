@@ -22,7 +22,7 @@ const prepPhoto = { src: "/photos/before-service.webp", alt: "Two cooks talking 
 
 function PostShiftAction({ className }: { className: string }) {
   return (
-    <ActionDialog title="Post a shift" description={`Posting as ${crewActors.chef} at ${crewActors.kitchen}, Brooklyn.`}
+    <ActionDialog title="Post a shift" appearance="glass" description={`Posting as ${crewActors.chef} at ${crewActors.kitchen}, Brooklyn.`}
       trigger={<button type="button" className={className}>Post a shift</button>}>
       <ShiftForm />
     </ActionDialog>

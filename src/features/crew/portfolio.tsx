@@ -33,8 +33,8 @@ export function CookPortfolio({ initialProfile, details }: { initialProfile: Coo
           </p>
           <p className="editorial-copy mt-2 max-w-prose text-base leading-relaxed wrap-break-word">{profile.bio}</p>
         </div>
-        <div className="editorial-photo portfolio-portrait relative order-first overflow-hidden bg-muted md:order-none md:justify-self-end">
-          <Image src={details.portrait.src} alt={details.portrait.alt} fill preload sizes="(min-width: 48rem) 18rem, 11rem" className="object-cover" />
+        <div className="portfolio-portrait editorial-photo relative order-first overflow-hidden bg-muted md:order-none md:justify-self-end">
+          <Image src={details.portrait.src} alt={details.portrait.alt} width={700} height={875} preload sizes="(min-width: 48rem) 17rem, 12rem" className="block h-auto w-full" />
         </div>
       </header>
       <PortfolioGallery photos={details.gallery} name={profile.name} />
@@ -91,8 +91,8 @@ export function CookPortfolio({ initialProfile, details }: { initialProfile: Coo
           </section>
         </div>
       </div>
-      <div className="portfolio-dock-position pointer-events-none fixed inset-x-0 z-30 flex justify-center">
-        <div className="portfolio-dock pointer-events-auto flex min-w-0 items-center gap-3 rounded-full p-2 pl-3">
+      <div className="portfolio-dock-position pointer-events-none fixed inset-x-0 bottom-4 z-30 flex justify-center">
+        <div className="portfolio-dock pointer-events-auto mx-4 flex min-w-0 items-center gap-3 rounded-full bg-card/85 p-2 pl-3">
           <div className="relative size-10 shrink-0 overflow-hidden rounded-full bg-accent">
             <Image src={details.portrait.src} alt="" fill sizes="2.5rem" className="object-cover" />
           </div>
@@ -100,8 +100,8 @@ export function CookPortfolio({ initialProfile, details }: { initialProfile: Coo
             <p className="truncate text-sm leading-tight font-semibold">{profile.name}</p>
             <p className="text-xs text-muted-foreground">Private shift offer</p>
           </div>
-          <ActionDialog title="Request a booking" description={`Sending to ${profile.name} as ${crewActors.chef} at ${crewActors.kitchen}.`}
-            trigger={<button type="button" className="portfolio-book editorial-cta ml-1 shrink-0 gap-2">Book now <ArrowUpRight aria-hidden="true" className="size-icon-md" /></button>}>
+          <ActionDialog title="Request a booking" appearance="glass" description={`Sending to ${profile.name} as ${crewActors.chef} at ${crewActors.kitchen}.`}
+            trigger={<Button type="button" className="ml-1 min-h-11 shrink-0 gap-2 font-semibold">Book now <ArrowUpRight aria-hidden="true" className="size-icon-md" /></Button>}>
             <ShiftForm cookId={profile.id} />
             <Link className="demo-link mt-3 text-sm" href={`/crew?view=sous&cook=${profile.id}#crew-activity`}>Open {firstName}’s sous view</Link>
           </ActionDialog>

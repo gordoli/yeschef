@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DemoGuide } from "@/components/site/demo-guide";
 import { ThemeGuide } from "@/components/site/theme-guide/theme-guide";
@@ -24,6 +25,11 @@ export default function ResourcesPage() {
           <li><a href="/icon.svg" download="yeschef-mark.svg" className="filter-pill">Icon</a></li>
           <li><a href="/opengraph-image.png" download className="filter-pill">Link preview</a></li>
         </ul>
+      </section>
+      <section aria-labelledby="supabase-setup-heading" className="grid justify-items-start gap-2">
+        <h2 id="supabase-setup-heading" className="section-title">Supabase setup</h2>
+        <p className="text-sm text-muted-foreground">SQL steps and TypeScript types for Crew and Spaces.</p>
+        <Link href="/resources/supabase" className="filter-pill">Open setup guide <ArrowUpRight aria-hidden="true" className="size-icon-sm" /></Link>
       </section>
       <ThemeGuide />
       <section aria-labelledby="references-heading">

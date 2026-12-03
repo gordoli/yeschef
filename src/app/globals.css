@@ -3,7 +3,6 @@
 @import "../theme/marketplace.css";
 @import "../theme/about.css";
 @import "../theme/motion.css";
-@import "../theme/portfolio.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -120,4 +119,101 @@
   select.demo-control {
     border-radius: var(--radius-pill);
   }
+}
+
+.shift-dialog-overlay {
+  background: var(--shift-overlay);
+}
+
+.shift-glass-dialog {
+  border: var(--hairline) solid var(--glass-light-border);
+  background: var(--glass-light-reflection), var(--shift-glass-surface);
+  box-shadow: var(--glass-light-shadow), var(--shadow-overlay);
+  backdrop-filter: var(--glass-backdrop);
+}
+
+.shift-glass-dialog .shift-input {
+  padding-inline: 0;
+  border: 0;
+  border-bottom: var(--hairline) solid var(--input);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.shift-glass-dialog .shift-input:focus-visible {
+  border-bottom-color: var(--ring);
+  outline: none;
+  box-shadow: 0 var(--hairline) var(--ring);
+}
+
+.shift-review {
+  border: var(--hairline) solid var(--glass-light-border);
+  background: var(--shift-glass-control);
+}
+
+.shift-progress-fill {
+  transition: inline-size var(--motion-interaction) ease-out;
+}
+
+body:has(.cook-portfolio) {
+  background: var(--snow);
+}
+
+.cook-portfolio {
+  padding-block-end: calc(var(--portfolio-dock-clearance) + env(safe-area-inset-bottom));
+}
+
+.portfolio-title {
+  font-size: var(--portfolio-title-size);
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--tracking-title);
+  line-height: var(--text-page-heading--line-height);
+  overflow-wrap: anywhere;
+}
+
+.portfolio-portrait {
+  width: min(100%, var(--portfolio-portrait-width));
+}
+
+.portfolio-gallery-grid {
+  grid-template-areas:
+    "first second"
+    "first second"
+    "first second"
+    "first fourth"
+    "third fourth"
+    "third fourth"
+    "third fourth";
+  grid-template-rows: repeat(7, var(--portfolio-gallery-track));
+}
+
+.portfolio-gallery-grid > :nth-child(1) { grid-area: first; }
+.portfolio-gallery-grid > :nth-child(2) { grid-area: second; }
+.portfolio-gallery-grid > :nth-child(3) { grid-area: third; }
+.portfolio-gallery-grid > :nth-child(4) { grid-area: fourth; }
+
+.portfolio-gallery-tile {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.portfolio-gallery-tile .editorial-photo {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.portfolio-lightbox-photo {
+  height: var(--portfolio-lightbox-height);
+}
+
+.portfolio-dock-position {
+  bottom: max(var(--portfolio-dock-offset), calc(env(safe-area-inset-bottom) + var(--spacing) * 2));
+}
+
+.portfolio-dock {
+  max-width: calc(100% - var(--page-gutters-mobile));
+  border: var(--hairline) solid var(--glass-light-border);
+  background: var(--glass-light-reflection), var(--glass-light-fill);
+  box-shadow: var(--glass-light-shadow), var(--shadow-overlay);
+  backdrop-filter: var(--glass-backdrop);
 }
