@@ -1,6 +1,11 @@
+import { cookPortfolios } from "@mocks/crew-portfolios";
 import { crewDemo, crewActors } from "@mocks/crew";
 
 export { crewActors };
+
+export function findCookPortfolio(id: string) {
+  return cookPortfolios[id];
+}
 
 export function findCook(id: string) {
   return crewDemo.profiles.find((profile) => profile.id === id);

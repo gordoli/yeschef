@@ -1,53 +1,111 @@
 "use client";
 
+import { ArrowUpRight, Camera, Globe, MapPin } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import type { CookProfile } from "@mocks/types";
-import { EditorialPhoto } from "@/components/site/editorial-photo";
+import type { CookPortfolioDetails, CookProfile } from "@mocks/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ActionDialog } from "@/features/shared/action-dialog";
 import { readField } from "@/features/shared/format";
 import { Feedback, Field, useDemoAction } from "@/features/shared/workspace";
-import { cookWorkPhoto, crewActors } from "./catalog";
+import { crewActors } from "./catalog";
 import { savePortfolio, useCrew } from "./data";
+import { PortfolioGallery } from "./portfolio-gallery";
 import { ShiftForm } from "./shift-form";
+import { portfolioLink } from "./social";
 
-export function CookPortfolio({ initialProfile }: { initialProfile: CookProfile }) {
+export function CookPortfolio({ initialProfile, details }: { initialProfile: CookProfile; details: CookPortfolioDetails }) {
   const { profiles } = useCrew();
   const profile = profiles.find((item) => item.id === initialProfile.id) ?? initialProfile;
+  const firstName = profile.name.split(" ")[0];
+  const instagram = portfolioLink(profile.socials?.instagram, "instagram");
+  const website = portfolioLink(profile.socials?.website, "website");
+
   return (
-    <div className="mx-auto grid max-w-editorial-content gap-6 py-8 sm:py-12">
-      <Link href="/crew#roster" className="demo-link justify-self-start">← Cook roster</Link>
-      <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-        <article className="motion-enter grid gap-5">
-          <p className="text-xs font-semibold text-primary-hover">Crew · Demo portfolio</p>
-          <header>
-            <h1 className="page-title">{profile.name}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">{profile.neighborhood}, Brooklyn</p>
-          </header>
-          <EditorialPhoto photo={cookWorkPhoto(profile.id)} preload />
-          <p className="max-w-prose leading-relaxed text-muted-foreground">{profile.bio}</p>
-          <p className="text-sm font-medium">{profile.specialties.join(" · ")}</p>
-          <section aria-labelledby="cook-work">
-            <h2 id="cook-work" className="section-title mb-3">Selected work</h2>
-            <ul className="list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-              {profile.projects.map((project) => <li key={project}>{project}</li>)}
+    <div className="cook-portfolio mx-auto grid max-w-editorial-content gap-10 pt-6 sm:gap-14 sm:pt-10">
+      <header className="motion-enter grid items-center gap-6 md:grid-cols-3 md:gap-12">
+        <div className="grid min-w-0 gap-3 md:col-span-2">
+          <h1 className="portfolio-title">{profile.name}</h1>
+          <p className="text-lg font-semibold tracking-heading">{details.headline}</p>
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
+            <MapPin aria-hidden="true" className="size-icon-md shrink-0" /> {profile.neighborhood}, Brooklyn
+          </p>
+          <p className="editorial-copy mt-2 max-w-prose text-base leading-relaxed wrap-break-word">{profile.bio}</p>
+        </div>
+        <div className="editorial-photo portfolio-portrait relative order-first overflow-hidden bg-muted md:order-none md:justify-self-end">
+          <Image src={details.portrait.src} alt={details.portrait.alt} fill preload sizes="(min-width: 48rem) 18rem, 11rem" className="object-cover" />
+        </div>
+      </header>
+      <PortfolioGallery photos={details.gallery} name={profile.name} />
+      <div className="grid items-start gap-8 md:grid-cols-3 md:gap-12">
+        <section className="grid gap-4 md:col-span-2" aria-labelledby="cook-experience">
+          <h2 id="cook-experience" className="text-editorial-heading leading-tight font-semibold tracking-heading">Past experience</h2>
+          <ul className="grid">
+            {profile.projects.map((project) => {
+              const [title, ...notes] = project.split(" · ");
+              return (
+                <li key={project} className="border-b border-border py-4">
+                  <p className="text-base font-semibold wrap-break-word">{title}</p>
+                  {notes.length > 0 && <p className="mt-1 text-sm wrap-break-word text-muted-foreground">{notes.join(" · ")}</p>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+        <div className="grid gap-6 rounded-xl bg-background p-5 sm:p-6">
+          <section aria-labelledby="cook-specialties">
+            <h2 id="cook-specialties" className="text-lg font-semibold tracking-heading">Specialties</h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {profile.specialties.map((specialty) => (
+                <li key={specialty} className="max-w-full rounded-full border border-border bg-card px-3 py-1 text-xs font-medium wrap-break-word">{specialty}</li>
+              ))}
             </ul>
           </section>
           <section aria-labelledby="cook-availability">
-            <h2 id="cook-availability" className="section-title mb-2">Availability</h2>
-            <p className="text-sm text-muted-foreground">{profile.availability}</p>
+            <h2 id="cook-availability" className="text-lg font-semibold tracking-heading">Availability</h2>
+            <p className="mt-2 text-sm wrap-break-word text-muted-foreground">{profile.availability}</p>
           </section>
-        </article>
-        <aside className="panel grid justify-items-start gap-4" aria-labelledby="book-this-cook">
-          <h2 id="book-this-cook" className="section-title">Book {profile.name.split(" ")[0]}</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">Send a private offer with the hours, pay, and work involved.</p>
-          <ActionDialog title="Request a booking" description={`Sending as ${crewActors.chef} at ${crewActors.kitchen}.`}
-            trigger={<button type="button" className="editorial-cta">Request a booking</button>}>
+          <section aria-labelledby="cook-socials">
+            <h2 id="cook-socials" className="text-lg font-semibold tracking-heading">Socials</h2>
+            <ul className="mt-2 grid gap-1 text-sm">
+              <li>
+                {instagram ? (
+                  <a className="demo-link gap-2" href={instagram} target="_blank" rel="noopener noreferrer">
+                    <Camera aria-hidden="true" className="size-icon-md" /> Instagram <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
+                  </a>
+                ) : (
+                  <span className="inline-flex flex-wrap items-center gap-2 text-muted-foreground">
+                    <Camera aria-hidden="true" className="size-icon-md" /> {details.instagramHandle} <span className="text-xs">(demo)</span>
+                  </span>
+                )}
+              </li>
+              {website && (
+                <li>
+                  <a className="demo-link gap-2" href={website} target="_blank" rel="noopener noreferrer">
+                    <Globe aria-hidden="true" className="size-icon-md" /> Website <ArrowUpRight aria-hidden="true" className="size-icon-sm" />
+                  </a>
+                </li>
+              )}
+            </ul>
+          </section>
+        </div>
+      </div>
+      <div className="portfolio-dock-position pointer-events-none fixed inset-x-0 z-30 flex justify-center">
+        <div className="portfolio-dock pointer-events-auto flex min-w-0 items-center gap-3 rounded-full p-2 pl-3">
+          <div className="relative size-10 shrink-0 overflow-hidden rounded-full bg-accent">
+            <Image src={details.portrait.src} alt="" fill sizes="2.5rem" className="object-cover" />
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-sm leading-tight font-semibold">{profile.name}</p>
+            <p className="text-xs text-muted-foreground">Private shift offer</p>
+          </div>
+          <ActionDialog title="Request a booking" description={`Sending to ${profile.name} as ${crewActors.chef} at ${crewActors.kitchen}.`}
+            trigger={<button type="button" className="portfolio-book editorial-cta ml-1 shrink-0 gap-2">Book now <ArrowUpRight aria-hidden="true" className="size-icon-md" /></button>}>
             <ShiftForm cookId={profile.id} />
-            <Link className="demo-link mt-3 text-sm" href={`/crew?view=sous&cook=${profile.id}#crew-activity`}>Open {profile.name.split(" ")[0]}’s sous view</Link>
+            <Link className="demo-link mt-3 text-sm" href={`/crew?view=sous&cook=${profile.id}#crew-activity`}>Open {firstName}’s sous view</Link>
           </ActionDialog>
-        </aside>
+        </div>
       </div>
     </div>
   );
@@ -73,14 +131,20 @@ function PortfolioForm({ profile }: { profile: CookProfile }) {
         specialties: [...new Set(readField(fields, "specialties").split(",").map((item) => item.trim()).filter(Boolean))],
         projects: [...new Set(readField(fields, "projects").split("\n").map((item) => item.trim()).filter(Boolean))],
         availability: readField(fields, "availability"),
+        socials: {
+          instagram: readField(fields, "instagram"),
+          website: readField(fields, "website"),
+        },
       }), "Portfolio saved.");
     }}>
       <Field label="Bio"><textarea name="bio" defaultValue={profile.bio} className="demo-control" rows={4} maxLength={500} required /></Field>
       <Field label="Specialties (comma separated)"><Input name="specialties" defaultValue={profile.specialties.join(", ")} className="min-h-11" maxLength={150} required /></Field>
-      <Field label="Selected work (one project per line)">
+      <Field label="Past experience (one project per line)">
         <textarea name="projects" defaultValue={profile.projects.join("\n")} className="demo-control" rows={3} maxLength={500} required />
       </Field>
       <Field label="Availability"><Input name="availability" defaultValue={profile.availability} className="min-h-11" maxLength={150} required /></Field>
+      <Field label="Instagram URL (optional)"><Input type="url" name="instagram" defaultValue={profile.socials?.instagram} className="min-h-11" maxLength={300} /></Field>
+      <Field label="Website URL (optional)"><Input type="url" name="website" defaultValue={profile.socials?.website} className="min-h-11" maxLength={300} /></Field>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" className="min-h-11" disabled={pending}>Save portfolio</Button>
         <Link className="demo-link" href={`/crew/${profile.id}`}>View portfolio</Link>

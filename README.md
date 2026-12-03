@@ -66,6 +66,34 @@ Both hero images were generated with the built-in ImageGen tool and saved as Web
 
 > Use case: photorealistic-natural. Create a wide 16:9 full-bleed hero photograph for YesChef Spaces, a site where cooks find kitchens and venues. An empty Brooklyn dining room and open kitchen just before opening, viewed straight in through an archway. On the left are tall street-facing windows with soft blue dusk light and bentwood chairs, on the right there is a warm stainless prep counter, pale tile, and a few amber pendant lights. Center the sightline on the dim kitchen opening and keep the central half subdued, low contrast, and free of individual bright fixtures so white headline type can overlay it. Wide eye-level environmental composition, deep ink and slate shadows with honey-colored light, softly focused cinematic 35mm realism. Photo only. No people, letters, signage, logos, or watermark.
 
+**Crew portfolio photos**
+
+The portraits and featured food photos were generated with the built-in ImageGen tool.
+
+[`maya-torres.webp`](public/photos/crew/maya-torres.webp)
+
+> Use case: photorealistic-natural. A 4:5 vertical editorial portrait of a fictional Brooklyn pop-up cook, a Latina woman in her early thirties with dark curly hair loosely tied back, in a navy work apron over a pale blue cotton shirt. She stands at a quiet restaurant prep counter with a direct, relaxed expression. Chest-up crop with her eyes just above the center and room around her shoulders. Soft window light from camera left, simple stainless and off-white tile blurred behind her, warm skin and muted cool shadows, subtle 35mm grain, natural candid portrait. No text, logos, watermark, chef hat, or graphics.
+
+[`jamie-cho.webp`](public/photos/crew/jamie-cho.webp)
+
+> Use case: photorealistic-natural. A 4:5 vertical editorial portrait of a fictional Korean American pastry cook in their thirties, with short black hair, a flour-dusted dark denim apron, and a cream cotton tee. Chest-up at the doorway between a bakery kitchen and a window-lit prep room, looking at the camera with a small relaxed smile. Face centered with space around the shoulders. Honey-toned daylight, warm timber and soft steel in the blurred background, tactile film grain, natural skin texture, documentary photography. No text, logos, watermark, or graphics.
+
+[`devon-ellis.webp`](public/photos/crew/devon-ellis.webp)
+
+> Use case: photorealistic-natural. A 4:5 vertical editorial portrait of a fictional Black Brooklyn grill cook in his late thirties, wearing a deep olive apron over a black cotton shirt, short cropped hair and a neatly kept beard. He is standing at the end of an open-kitchen pass before dinner, chest-up, face centered, open relaxed expression. Indirect daylight and warm glow from a heat lamp in the soft background, subtle grain, documentary film photography and natural skin texture. No text, logos, watermark, or graphics.
+
+[`maya-dumplings.webp`](public/photos/crew/maya-dumplings.webp)
+
+> Use case: photorealistic-natural. Wide 3:2 editorial food photograph from a neighborhood Brooklyn dumpling pop-up. A shallow off-white stoneware platter of crisp-bottomed dumplings with dark soy dipping sauce and a light spring onion garnish, set on a worn timber table. Catch the sheen and uneven handmade folds, a linen towel at the edge. Indirect afternoon window light, subdued appetizing color and fine 35mm grain. Keep the plate central with breathing room for a 4:3 crop. No people, signage, text, logos, or watermark.
+
+[`jamie-pastry.webp`](public/photos/crew/jamie-pastry.webp)
+
+> Use case: photorealistic-natural. Wide 3:2 food editorial photo looking slightly down over a cooling rack of freshly baked, deeply laminated morning buns and croissants in a small Brooklyn bakery. Flaky layers and scattered crumbs, a blue striped tea towel, soft golden early-morning light on steel and timber, fine 35mm grain. Keep pastries in the center for a 4:3 crop. Natural documentary food styling. No text, people, signs, logos, or watermark.
+
+[`devon-grill.webp`](public/photos/crew/devon-grill.webp)
+
+> Use case: photorealistic-natural. Wide 3:2 editorial food photograph of a small open-fire dinner in Brooklyn. Close view of blistered peppers and a few thick-cut mushroom skewers on a well-used grill over glowing coals, a curl of smoke cut by side light. Dark inky background, textured embers, copper highlights and deep green. Center the food and grill for a 4:3 crop. Natural documentary food photography, tactile subtle 35mm grain. No text, people, logos, or watermarks.
+
 ## Checks
 
 ```sh

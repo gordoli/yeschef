@@ -4,6 +4,7 @@ import { crewDemo } from "@mocks/crew";
 import type { CookProfile, CrewDemo, CrewResponse, CrewResponseStatus, CrewShift, ShiftDraft } from "@mocks/types";
 import { isDate, isTime } from "@/features/shared/format";
 import { createMockStore, failure, newId, success } from "@/features/shared/mock-store";
+import { portfolioLink } from "./social";
 
 function isCrewDemo(snapshot: unknown): snapshot is CrewDemo {
   if (typeof snapshot !== "object" || snapshot === null) return false;
@@ -101,13 +102,16 @@ export function answerBooking(responseId: string, cookId: string, status: "booke
   });
 }
 
-type Portfolio = Pick<CookProfile, "bio" | "availability" | "specialties" | "projects">;
+type Portfolio = Pick<CookProfile, "bio" | "availability" | "specialties" | "projects" | "socials">;
 
 export function savePortfolio(cookId: string, portfolio: Portfolio) {
   return store.mutate((current) => {
     if (!portfolio.bio || !portfolio.availability || !portfolio.specialties.length || !portfolio.projects.length) {
       return failure("Add a bio, availability, a specialty, and a work example.");
     }
+    const links = portfolio.socials;
+    if (links?.instagram && !portfolioLink(links.instagram, "instagram")) return failure("Enter an HTTPS Instagram profile URL.");
+    if (links?.website && !portfolioLink(links.website, "website")) return failure("Enter an HTTPS website URL.");
     if (!current.profiles.some((profile) => profile.id === cookId)) return failure("This cook’s profile is unavailable.");
     const profiles = current.profiles.map((profile) => profile.id === cookId ? { ...profile, ...portfolio } : profile);
     return success({ next: { ...current, profiles }, value: cookId });

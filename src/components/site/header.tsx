@@ -1,46 +1,44 @@
 "use client";
 
-import { ChefHat } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { productDirections } from "@/lib/site";
+import { BrandLogo } from "./brand-logo";
 
-const links = [
+const mainLinks = [
   { href: "/", label: "About" },
-  { href: "/resources", label: "Resources" },
+  ...productDirections,
 ];
+
+const navLink = "nav-link relative inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground hover:text-primary-hover sm:min-h-header-nav";
 
 export function Header() {
   const pathname = usePathname();
   const hasHero = pathname === "/" || productDirections.some(({ href }) => pathname === href);
 
+  function currentPage(href: string) {
+    return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined;
+  }
+
   return (
     <header className={hasHero ? "site-header--hero" : "border-b border-border"}>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-3 focus:text-foreground">Skip to content</a>
-      <div className="site-width site-nav-grid">
-        <Link href="/" className="inline-flex shrink-0 items-center gap-2.5 justify-self-start text-brand font-semibold tracking-brand text-foreground">
-          <span className={hasHero ? "grid size-9 place-items-center rounded-full bg-primary text-primary-foreground" : "contents"}>
-            <ChefHat aria-hidden="true" className="size-icon-brand" />
-          </span>
-          YesChef
+      <nav aria-label="Main navigation" className="site-width site-nav-grid">
+        <Link href="/" className="col-span-2 inline-flex shrink-0 justify-self-start rounded-md text-foreground sm:col-span-1">
+          <BrandLogo />
         </Link>
-        <nav aria-label="Main navigation" className="site-main-nav flex items-stretch justify-center gap-5 sm:gap-7">
-          {links.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
-              className="nav-link relative inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground hover:text-primary-hover sm:min-h-header-nav">
+        <div className="col-start-1 row-start-2 flex items-stretch gap-4 sm:col-start-2 sm:row-start-1 sm:justify-center sm:gap-7">
+          {mainLinks.map(({ href, label }) => (
+            <Link key={href} href={href} aria-current={currentPage(href)} className={navLink}>
               {label}
             </Link>
           ))}
-        </nav>
-        <nav aria-label="YesChef directions" className="flex shrink-0 items-center justify-self-end gap-3 sm:gap-5">
-          {productDirections.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
-              className="direction-link relative inline-flex min-h-11 items-center text-sm font-semibold">
-              {label}
-            </Link>
-          ))}
-        </nav>
-      </div>
+        </div>
+        <Link href="/resources" aria-current={currentPage("/resources")}
+          className={`${navLink} col-start-2 row-start-2 justify-self-end sm:col-start-3 sm:row-start-1`}>
+          Resources
+        </Link>
+      </nav>
     </header>
   );
 }

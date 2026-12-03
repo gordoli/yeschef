@@ -9,8 +9,8 @@ export function EditorialPhoto({ photo, aspect = "aspect-feature", sizes = "(min
   preload?: boolean;
 }) {
   return (
-    <div className={`editorial-photo relative overflow-hidden bg-muted ${aspect}`}>
+    <span className={`editorial-photo relative block overflow-hidden bg-muted ${aspect}`}>
       <Image src={photo.src} alt={photo.alt} fill sizes={sizes} preload={preload} className="object-cover" />
-    </div>
+    </span>
   );
 }

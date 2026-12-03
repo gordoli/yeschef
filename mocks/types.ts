@@ -6,6 +6,20 @@ export type CookProfile = {
   bio: string;
   projects: string[];
   availability: string;
+  socials?: { instagram?: string; website?: string };
+};
+
+export type CookPortfolioPhoto = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
+export type CookPortfolioDetails = {
+  headline: string;
+  portrait: Pick<CookPortfolioPhoto, "src" | "alt">;
+  gallery: CookPortfolioPhoto[];
+  instagramHandle: string;
 };
 
 export type ShiftDraft = {

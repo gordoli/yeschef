@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { DemoGuide } from "@/components/site/demo-guide";
 import { ThemeGuide } from "@/components/site/theme-guide/theme-guide";
@@ -13,6 +14,17 @@ export default function ResourcesPage() {
         <p className="mt-3 text-sm text-muted-foreground sm:text-base">Walkthroughs for Crew and Spaces, the YesChef design theme, and visual references.</p>
       </header>
       <DemoGuide />
+      <section aria-labelledby="brand-assets-heading" className="grid justify-items-start gap-4">
+        <h2 id="brand-assets-heading" className="section-title">Brand assets</h2>
+        <div className="panel max-w-full">
+          <Image src="/brand/yeschef-logo.svg" alt="YesChef chef’s hat and checkmark logo" width={254} height={64} />
+        </div>
+        <ul className="flex flex-wrap gap-3 text-sm">
+          <li><a href="/brand/yeschef-logo.svg" download className="filter-pill">Full logo</a></li>
+          <li><a href="/icon.svg" download="yeschef-mark.svg" className="filter-pill">Icon</a></li>
+          <li><a href="/opengraph-image.png" download className="filter-pill">Link preview</a></li>
+        </ul>
+      </section>
       <ThemeGuide />
       <section aria-labelledby="references-heading">
         <h2 id="references-heading" className="section-title mb-4">Visual references</h2>

@@ -3,6 +3,7 @@
 @import "../theme/marketplace.css";
 @import "../theme/about.css";
 @import "../theme/motion.css";
+@import "../theme/portfolio.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -63,10 +64,6 @@
 @layer components {
   .site-nav-grid {
     @apply grid min-h-header-nav grid-cols-(--grid-header-mobile) items-center gap-x-3 py-1 sm:grid-cols-(--grid-header) sm:py-0;
-  }
-
-  .site-main-nav {
-    @apply col-span-2 row-start-2 sm:col-span-1 sm:col-start-2 sm:row-start-1;
   }
 
   .direction-link {
